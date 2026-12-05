@@ -24,6 +24,8 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- SheetJS (XLSX) សម្រាប់បង្កើតឯកសារ Excel (.xlsx) ពិតប្រាកដ -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
     <style>
         :root {
@@ -84,7 +86,6 @@
         <div class="orbit-ring w-[680px] h-[440px] rotate-[-12deg]"></div>
 
         <div class="fixed top-4 right-4 z-30 flex items-center gap-2">
-            <!-- ប៊ូតុងដំឡើង App (បង្ហាញស្វ័យប្រវត្តិពេល Browser គាំទ្រ PWA) -->
             <button type="button" id="installAppBtnLogin" onclick="triggerInstallPWA()" class="hidden items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-3 py-1.5 rounded-xl text-xs sm:text-sm shadow-lg transition cursor-pointer">
                 <i data-lucide="download" class="w-4 h-4"></i>
                 <span>ដំឡើង App</span>
@@ -213,7 +214,7 @@
 
                 <button onclick="syncWithGoogleCloud(true)" class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-full text-xs font-medium transition">
                     <i id="syncIcon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-                    <span class="hidden sm:inline">Google Sheet Sync</span>
+                    <span class="hidden sm:inline">Sync</span>
                 </button>
 
                 <div class="flex items-center gap-2 pl-2 border-l border-white/20">
@@ -260,7 +261,7 @@
                         </span>
                         <span id="sidebarClassBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-600 text-white font-bold">7A</span>
                     </div>
-                    <p class="text-slate-500 leading-relaxed">ទិន្នន័យសៀវភៅត្រូវបានបញ្ជូនទៅកាន់ផ្ទាំង (Tab) ថ្នាក់នីមួយៗក្នុង Google Sheet និងរូបភាពរក្សាទុកក្នុង Drive Folder ដោយស្វ័យប្រវត្តិ។</p>
+                    <p class="text-slate-500 leading-relaxed">ទិន្នន័យសៀវភៅត្រូវបានបញ្ជូនទៅកាន់ថ្នាក់នីមួយៗ និងអាចទាញយកជា Excel បានគ្រប់ពេល។</p>
                 </div>
             </aside>
 
@@ -269,9 +270,9 @@
             <!-- Main Content -->
             <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6 overflow-x-hidden">
 
-                <!-- ==================== TEACHER SEARCH BY STUDENT ID & ASSIGNED CLASS ==================== -->
+                <!-- ==================== TEACHER SEARCH BY STUDENT ID & CLASS EXCEL EXPORT ==================== -->
                 <div id="teacherControlBar" class="hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
                             <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow">
                                 <i data-lucide="user-check" class="w-6 h-6"></i>
@@ -281,8 +282,20 @@
                                     <span class="font-bold text-indigo-950 text-sm sm:text-base">មុខងារគ្រូវាយតម្លៃអំណាន (Evaluator Mode)</span>
                                     <span id="teacherAssignedClassesBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">ថ្នាក់ទទួលបន្ទុក៖ 7A</span>
                                 </div>
-                                <p class="text-xs text-indigo-700 mt-0.5">ស្វែងរកសិស្សតាម <strong>StudentID</strong> ឬជ្រើសរើសសិស្សក្នុងថ្នាក់ដែលបានកំណត់ ដើម្បីពិនិត្យ និងដាក់ពិន្ទុ/មតិកែលម្អ។</p>
+                                <p class="text-xs text-indigo-700 mt-0.5">ស្វែងរកសិស្សតាម <strong>StudentID</strong> ដើម្បីដាក់ពិន្ទុ ឬទាញយកឯកសារ Excel សិស្សទាំងអស់តាមថ្នាក់។</p>
                             </div>
+                        </div>
+
+                        <!-- ប៊ូតុងទាញយក Excel សិស្សទាំងអស់ក្នុងថ្នាក់នីមួយៗ (សម្រាប់គ្រូ) -->
+                        <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-indigo-200 shadow-xs">
+                            <select id="teacherExportClassSelect" class="px-2.5 py-1.5 bg-indigo-50 border border-indigo-200 rounded-lg text-xs font-bold text-indigo-900 focus:outline-none">
+                                <option value="ALL">គ្រប់ថ្នាក់ទទួលបន្ទុក</option>
+                            </select>
+                            <button type="button" onclick="exportClassExcelForTeacher()"
+                                class="px-3.5 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs flex items-center gap-1.5 transition whitespace-nowrap">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                                <span>ទាញយក Excel សិស្សទាំងអស់ក្នុងថ្នាក់</span>
+                            </button>
                         </div>
                     </div>
 
@@ -371,10 +384,18 @@
                                 </p>
                             </div>
                         </div>
-                        <button id="bannerAddItemBtn" onclick="openItemModal()" class="px-4 py-2.5 rounded-xl bg-[#1B4D3E] hover:bg-[#143d30] text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center justify-center gap-2 flex-shrink-0 transition">
-                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
-                            <span>កត់ត្រាសៀវភៅអានថ្មី</span>
-                        </button>
+                        <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                            <!-- ប៊ូតុងទាញយក Excel សិស្សម្នាក់ៗ -->
+                            <button type="button" onclick="exportSingleStudentExcel()" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-center gap-2 transition">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-700"></i>
+                                <span>ទាញយក Excel សិស្សនេះ</span>
+                            </button>
+
+                            <button id="bannerAddItemBtn" onclick="openItemModal()" class="px-4 py-2.5 rounded-xl bg-[#1B4D3E] hover:bg-[#143d30] text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition">
+                                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                                <span>កត់ត្រាសៀវភៅអានថ្មី</span>
+                            </button>
+                        </div>
                     </div>
 
                     <!-- Pill Navigation Tabs -->
@@ -426,7 +447,7 @@
                                         <i data-lucide="book-open-check" class="w-5 h-5 text-[#1B4D3E]"></i>
                                         <span>តារាងកំណត់ត្រាអំណានសិស្ស</span>
                                     </h3>
-                                    <p class="text-xs text-slate-500 mt-0.5">រក្សាទុកក្នុង Google Sheet តាមថ្នាក់៖ <strong id="tableTargetSheetName" class="text-[#1B4D3E]">7A</strong></p>
+                                    <p class="text-xs text-slate-500 mt-0.5">រក្សាទុកតាមថ្នាក់៖ <strong id="tableTargetSheetName" class="text-[#1B4D3E]">7A</strong></p>
                                 </div>
 
                                 <div class="flex flex-wrap items-center gap-2">
@@ -435,6 +456,12 @@
                                         <input type="text" id="tableSearchInput" oninput="renderPortfolioTable()" placeholder="ស្វែងរកចំណងជើង ឬអ្នកនិពន្ធ..."
                                                class="pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#1B4D3E] focus:outline-none">
                                     </div>
+
+                                    <!-- ប៊ូតុងទាញយក Excel សិស្សម្នាក់ៗ -->
+                                    <button type="button" onclick="exportSingleStudentExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5 transition">
+                                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                                        <span>Excel សិស្សម្នាក់នេះ</span>
+                                    </button>
 
                                     <button onclick="openItemModal()" class="px-4 py-2 rounded-xl bg-[#1B4D3E] hover:bg-[#143d30] text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5 transition">
                                         <i data-lucide="plus" class="w-4 h-4"></i>
@@ -544,10 +571,16 @@
                             <i data-lucide="pie-chart" class="w-6 h-6 text-[#1B4D3E]"></i>
                             <span>ស្ថិតិអំណានសិស្ស (Reading Statistics)</span>
                         </h2>
-                        <button onclick="exportSummaryCSV()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm">
-                            <i data-lucide="download" class="w-4 h-4"></i>
-                            <span>ទាញយកតារាង CSV</span>
-                        </button>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="exportSingleStudentExcel()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-2 shadow-sm">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                                <span>ទាញយក Excel សិស្សម្នាក់នេះ</span>
+                            </button>
+                            <button type="button" id="statExportAllClassBtn" onclick="exportClassExcelForTeacher()" class="hidden px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold items-center gap-2 shadow-sm">
+                                <i data-lucide="table" class="w-4 h-4"></i>
+                                <span>ទាញយក Excel សិស្សទាំងអស់ក្នុងថ្នាក់</span>
+                            </button>
+                        </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -749,6 +782,13 @@
         let currentPortfolioTab = 'all';
         let categoryChartInstance = null;
 
+        const CATEGORY_LABELS_KM = {
+            educational: 'សៀវភៅបែបអប់រំបណ្ដុះគំនិត',
+            literature: 'សៀវភៅអក្សរសិល្ប៍',
+            history: 'សៀវភៅប្រវត្តិសាស្ត្រ',
+            others: 'សៀវភៅផ្សេងៗ'
+        };
+
         async function postToGAS(payload) {
             const response = await fetch(DEFAULT_GAS_URL, {
                 method: 'POST',
@@ -768,11 +808,11 @@
 
         const DEMO_STUDENT = {
             studentId: '19671',
-            nameKh: 'កេស្សា នារដ្ឋ',
+            nameKh: 'ជុច ធារិត',
             school: 'វិទ្យាល័យ ព្រះអង្គឌួង',
             passcode: '1234',
             grade: '7A',
-            gender: 'ស្រី',
+            gender: 'ប្រុស',
             dob: '2013-05-12',
             phone: '0975178110',
             photo: '',
@@ -817,12 +857,17 @@
             return getUserRole() === 'teacher';
         }
 
+        function getTeacherAllowedClassesList() {
+            if (!isTeacherAccount()) return [];
+            const rawAssigned = loggedInAccount.assignedClasses || loggedInAccount.grade || '';
+            return Array.isArray(rawAssigned)
+                ? rawAssigned.map(c => String(c).trim().toUpperCase()).filter(Boolean)
+                : String(rawAssigned).split(',').map(c => c.trim().toUpperCase()).filter(Boolean);
+        }
+
         function isStudentInTeacherAssignedClasses(studentGrade) {
             if (!isTeacherAccount()) return false;
-            const rawAssigned = loggedInAccount.assignedClasses || loggedInAccount.grade || '';
-            const allowedList = Array.isArray(rawAssigned)
-                ? rawAssigned.map(c => String(c).trim().toUpperCase())
-                : String(rawAssigned).split(',').map(c => c.trim().toUpperCase()).filter(Boolean);
+            const allowedList = getTeacherAllowedClassesList();
             return allowedList.includes(String(studentGrade || '').trim().toUpperCase());
         }
 
@@ -902,7 +947,7 @@
             const file = event.target.files[0];
             if (!file || !activeProfileUser) return;
 
-            showToast('កំពុងផ្ទុករូបភាពសិស្សទៅកាន់ Google Drive...', 'info');
+            showToast('កំពុងផ្ទុករូបភាពសិស្ស...', 'info');
             processImageFile(file, async function (compressedBase64) {
                 activeProfileUser.photo = compressedBase64;
                 document.getElementById('bannerPhoto').src = compressedBase64;
@@ -923,12 +968,12 @@
                             if (!isTeacherAccount()) loggedInAccount.photo = data.photoUrl;
                             upsertLocalUser(activeProfileUser);
                         }
-                        showToast('បានរក្សាទុករូបភាពក្នុង Google Drive & Sheet ជោគជ័យ!', 'success');
+                        showToast('បានរក្សាទុករូបភាពបានជោគជ័យ!', 'success');
                     } else {
                         showToast('មានបញ្ហា: ' + (data.message || ''), 'error');
                     }
                 } catch (err) {
-                    showToast('បញ្ជូនរូបភាពទៅ Drive មិនបានសម្រេច (សូមពិនិត្យការ Deploy GAS)', 'error');
+                    showToast('បញ្ជូនរូបភាពមិនបានសម្រេច (សូមត្រួតពិនិត្យឡើងវិញ)', 'error');
                 }
             });
         }
@@ -937,7 +982,7 @@
             const file = event.target.files[0];
             if (!file || !loggedInAccount) return;
 
-            showToast('កំពុងផ្ទុករូបភាពគណនីរបស់អ្នកទៅកាន់ Google Drive...', 'info');
+            showToast('កំពុងផ្ទុករូបភាពគណនីរបស់អ្នក...', 'info');
             processImageFile(file, async function (compressedBase64) {
                 loggedInAccount.photo = compressedBase64;
                 document.getElementById('navAvatar').src = compressedBase64;
@@ -962,7 +1007,7 @@
                         showToast('មានបញ្ហា: ' + (data.message || ''), 'error');
                     }
                 } catch (err) {
-                    showToast('បញ្ជូនរូបភាពទៅ Drive មិនបានសម្រេច!', 'error');
+                    showToast('បញ្ជូនរូបភាពមិនបានសម្រេច!', 'error');
                 }
             });
         }
@@ -1053,7 +1098,7 @@
                     loginSuccess();
                     showToast('ចូលប្រើតាមទិន្នន័យក្នុងម៉ាស៊ីន (Offline Mode)', 'warning');
                 } else {
-                    showToast('ការតភ្ជាប់ Google Sheet មានបញ្ហា ឬព័ត៌មានគណនីមិនត្រឹមត្រូវ!', 'error');
+                    showToast('ការតភ្ជាប់មានបញ្ហា ឬព័ត៌មានគណនីមិនត្រឹមត្រូវ!', 'error');
                 }
             }
         }
@@ -1098,23 +1143,43 @@
             const teacherBar = document.getElementById('teacherControlBar');
             const badge = document.getElementById('rolePermissionBadge');
             const desc = document.getElementById('rolePermissionDesc');
+            const statAllClassBtn = document.getElementById('statExportAllClassBtn');
 
             if (isTeacher) {
                 teacherBar.classList.remove('hidden');
-                const assignedText = Array.isArray(loggedInAccount.assignedClasses) && loggedInAccount.assignedClasses.length > 0
-                    ? loggedInAccount.assignedClasses.join(', ')
-                    : (loggedInAccount.grade || '7A');
+                if (statAllClassBtn) {
+                    statAllClassBtn.classList.remove('hidden');
+                    statAllClassBtn.classList.add('flex');
+                }
+
+                const allowedClasses = getTeacherAllowedClassesList();
+                const assignedText = allowedClasses.length > 0 ? allowedClasses.join(', ') : (loggedInAccount.grade || '7A');
                 document.getElementById('teacherAssignedClassesBadge').textContent = `ថ្នាក់ទទួលបន្ទុក៖ ${assignedText}`;
+
+                // បំពេញជម្រើសថ្នាក់សម្រាប់ទាញយក Excel របស់គ្រូ
+                const exportClassSelect = document.getElementById('teacherExportClassSelect');
+                if (exportClassSelect) {
+                    let optHtml = `<option value="ALL">គ្រប់ថ្នាក់ (${assignedText})</option>`;
+                    allowedClasses.forEach(cls => {
+                        optHtml += `<option value="${escapeHtml(cls)}">ថ្នាក់ ${escapeHtml(cls)}</option>`;
+                    });
+                    exportClassSelect.innerHTML = optHtml;
+                }
+
                 renderTeacherStudentDropdown(teacherStudentsList);
 
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-semibold';
                 badge.textContent = `សិទ្ធិគ្រូវាយតម្លៃ (ថ្នាក់ ${assignedText})`;
-                desc.textContent = 'លោកគ្រូ/អ្នកគ្រូ អាចស្វែងរកតាម StudentID និងកែប្រែព័ត៌មានទាំងអស់ ព្រមទាំងដាក់ពិន្ទុ និងមតិកែលម្អសិស្សក្នុងថ្នាក់ទទួលបន្ទុក។';
+                desc.textContent = 'លោកគ្រូ/អ្នកគ្រូ អាចស្វែងរកតាម StudentID និងកែប្រែព័ត៌មានទាំងអស់ ព្រមទាំងទាញយក Excel សិស្សទាំងអស់ក្នុងថ្នាក់នីមួយៗ។';
             } else {
                 teacherBar.classList.add('hidden');
+                if (statAllClassBtn) {
+                    statAllClassBtn.classList.add('hidden');
+                    statAllClassBtn.classList.remove('flex');
+                }
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-semibold';
                 badge.textContent = 'សិទ្ធិសិស្ស (កែប្រែបានលើកលែងពិន្ទុ និងមតិគ្រូ)';
-                desc.textContent = 'សិស្សអាចកែប្រែព័ត៌មានផ្ទាល់ខ្លួន និងកំណត់ត្រាសៀវភៅរបស់ខ្លួន លើកលែងតែប្រអប់ "ពិន្ទុ" និង "មតិកែលម្អ" ដែលកំណត់ដោយគ្រូ។';
+                desc.textContent = 'សិស្សអាចកែប្រែព័ត៌មានផ្ទាល់ខ្លួន កំណត់ត្រាសៀវភៅ និងទាញយកឯកសារ Excel របស់ខ្លួន លើកលែងតែប្រអប់ "ពិន្ទុ" និង "មតិកែលម្អ" ដែលកំណត់ដោយគ្រូ។';
             }
         }
 
@@ -1424,7 +1489,7 @@
             renderPortfolioTable();
             closeItemModal();
 
-            showToast(`កំពុងរក្សាទុកចូល Google Sheet ថ្នាក់ ${activeProfileUser.grade}...`, 'info');
+            showToast(`កំពុងរក្សាទុកក្នងថ្នាក់ ${activeProfileUser.grade}...`, 'info');
             try {
                 const data = await postToGAS({
                     action: 'saveReadingItem',
@@ -1437,12 +1502,12 @@
                 });
 
                 if (data.status === 'success') {
-                    showToast(`បានរក្សាទុកចូល Google Sheet ថ្នាក់ ${activeProfileUser.grade} ជោគជ័យ!`, 'success');
+                    showToast(`បានរក្សាទុកក្នុងថ្នាក់ ${activeProfileUser.grade} ជោគជ័យ!`, 'success');
                 } else {
                     showToast(data.message || 'មានបញ្ហាក្នុងការរក្សាទុក!', 'error');
                 }
             } catch (err) {
-                showToast('បញ្ជូនទៅ Google Sheet មិនបានសម្រេច (សូមពិនិត្យ URL ឬ Deployment)', 'error');
+                showToast('បញ្ជូនមិនបានសម្រេច (សូមត្រួតពិនិត្យ)', 'error');
             }
         }
 
@@ -1538,17 +1603,202 @@
             });
         }
 
-        function exportSummaryCSV() {
-            const items = (activeProfileUser && activeProfileUser.items) ? activeProfileUser.items : [];
-            let csv = '\uFEFFកាលបរិច្ឆេទអាន,ឈ្មោះសិស្ស,អត្តលេខ,ថ្នាក់,ចំណងជើងសៀវភៅ,អ្នកនិពន្ធ,អ្នកបោះពុម្ព,ឆ្នាំបោះពុម្ព,ប្រភេទសៀវភៅ,សញ្ជាតិ,សង្ខេបខ្លឹមសារ,ពិន្ទុ,មតិកែលម្អ\n';
-            items.forEach(it => {
-                csv += `"${it.readDate}","${activeProfileUser.nameKh}","${activeProfileUser.studentId}","${activeProfileUser.grade}","${it.title}","${it.author}","${it.publisher}","${it.publishYear}","${it.category}","${it.nationality}","${(it.summary||'').replace(/"/g,'""')}","${it.score || ''}","${(it.feedback||'').replace(/"/g,'""')}"\n`;
+        // ==================== 1. EXPORT EXCEL FOR SINGLE STUDENT (.xlsx) ====================
+        function exportSingleStudentExcel() {
+            if (!activeProfileUser) return;
+            if (typeof XLSX === 'undefined') {
+                showToast('កំពុងផ្ទុក សូមព្យាយាមម្តងទៀត!', 'error');
+                return;
+            }
+
+            const items = activeProfileUser.items || [];
+            const rows = [
+                ['របាយការណ៍កំណត់ត្រាអំណានសិស្សប្រចាំឆ្នាំសិក្សា ' + (activeProfileUser.academicYear || '2025-2026')],
+                ['ឈ្មោះសិស្ស៖ ' + activeProfileUser.nameKh, 'អត្តលេខ៖ ' + activeProfileUser.studentId, 'ថ្នាក់៖ ' + activeProfileUser.grade, 'សាលារៀន៖ ' + activeProfileUser.school],
+                [],
+                [
+                    'ល.រ', 'កាលបរិច្ឆេទអាន', 'ឈ្មោះសិស្ស', 'អត្តលេខ', 'ថ្នាក់',
+                    'ចំណងជើងសៀវភៅ', 'អ្នកនិពន្ធ', 'អ្នកបោះពុម្ព', 'ឆ្នាំបោះពុម្ព',
+                    'ប្រភេទសៀវភៅ', 'សញ្ជាតិ', 'សង្ខេបខ្លឹមសារ', 'ពិន្ទុ', 'មតិកែលម្អរបស់គ្រូ'
+                ]
+            ];
+
+            if (items.length === 0) {
+                rows.push(['', '', activeProfileUser.nameKh, activeProfileUser.studentId, activeProfileUser.grade, 'មិនទាន់មានកំណត់ត្រាអំណាន', '', '', '', '', '', '', '', '']);
+            } else {
+                items.forEach((it, idx) => {
+                    const catKey = (it.category || 'others').trim().toLowerCase();
+                    rows.push([
+                        idx + 1,
+                        it.readDate || '',
+                        activeProfileUser.nameKh,
+                        activeProfileUser.studentId,
+                        activeProfileUser.grade,
+                        it.title || '',
+                        it.author || '',
+                        it.publisher || 'គ្មាន',
+                        it.publishYear || '',
+                        CATEGORY_LABELS_KM[catKey] || it.category || '',
+                        it.nationality || 'ខ្មែរ',
+                        it.summary || '',
+                        it.score !== '' && it.score !== null ? Number(it.score) : '',
+                        it.feedback || ''
+                    ]);
+                });
+            }
+
+            const ws = XLSX.utils.aoa_to_sheet(rows);
+            ws['!cols'] = [
+                { wch: 6 }, { wch: 15 }, { wch: 22 }, { wch: 12 }, { wch: 8 },
+                { wch: 28 }, { wch: 20 }, { wch: 18 }, { wch: 12 },
+                { wch: 24 }, { wch: 12 }, { wch: 45 }, { wch: 10 }, { wch: 30 }
+            ];
+
+            const wb = XLSX.utils.book_new();
+            const safeSheetName = String(activeProfileUser.grade || 'Student').replace(/[\\/?*[\]:]/g, '_').slice(0, 31);
+            XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
+
+            const cleanName = String(activeProfileUser.nameKh || 'Student').replace(/\s+/g, '_');
+            const fileName = `Reading_Student_${activeProfileUser.grade}_${activeProfileUser.studentId}_${cleanName}.xlsx`;
+            XLSX.writeFile(wb, fileName);
+            showToast(`បានទាញយកឯកសារ Excel របស់សិស្ស ${activeProfileUser.nameKh} ជោគជ័យ!`, 'success');
+        }
+
+        // ==================== 2. EXPORT EXCEL FOR ALL STUDENTS BY CLASS (TEACHER) (.xlsx) ====================
+        async function exportClassExcelForTeacher() {
+            if (!isTeacherAccount()) return;
+            if (typeof XLSX === 'undefined') {
+                showToast('កំពុងផ្ទុក សូមព្យាយាមម្តងទៀត!', 'error');
+                return;
+            }
+
+            const selectedClassFilter = document.getElementById('teacherExportClassSelect')
+                ? document.getElementById('teacherExportClassSelect').value
+                : 'ALL';
+
+            showToast('កំពុងប្រមូលទិន្នន័យសិស្សទាំងអស់ក្នុងថ្នាក់...', 'info');
+
+            let studentsToExport = [...teacherStudentsList];
+
+            // ព្យាយាមទាញទិន្នន័យថ្មីបំផុតពី Google Sheet ជាមុនសិន
+            try {
+                const allowedClasses = getTeacherAllowedClassesList();
+                const targetClasses = selectedClassFilter === 'ALL' ? allowedClasses : [selectedClassFilter];
+
+                const data = await postToGAS({
+                    action: 'exportClassReadingData',
+                    actorRole: 'teacher',
+                    actorAssignedClasses: allowedClasses,
+                    targetClasses: targetClasses,
+                    school: loggedInAccount.school
+                });
+
+                if (data && data.status === 'success' && Array.isArray(data.students)) {
+                    studentsToExport = data.students;
+                }
+            } catch (e) {
+                console.warn('Fallback to cached teacherStudentsList for Excel export:', e);
+            }
+
+            if (selectedClassFilter !== 'ALL') {
+                studentsToExport = studentsToExport.filter(st =>
+                    String(st.grade || '').trim().toUpperCase() === selectedClassFilter.toUpperCase()
+                );
+            }
+
+            if (studentsToExport.length === 0) {
+                showToast('មិនមានទិន្នន័យសិស្សក្នុងថ្នាក់ដែលបានជ្រើសរើសទេ!', 'warning');
+                return;
+            }
+
+            // បំបែកសិស្សតាមថ្នាក់នីមួយៗ (1 Sheet = 1 ថ្នាក់)
+            const groupedByGrade = {};
+            studentsToExport.forEach(st => {
+                const g = String(st.grade || 'Unknown').trim().toUpperCase();
+                if (!groupedByGrade[g]) groupedByGrade[g] = [];
+                groupedByGrade[g].push(st);
             });
-            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `Reading_Evaluation_${activeProfileUser.grade}_${activeProfileUser.nameKh}.csv`;
-            link.click();
+
+            const wb = XLSX.utils.book_new();
+            const gradeKeys = Object.keys(groupedByGrade).sort();
+
+            gradeKeys.forEach(gradeKey => {
+                const classStudents = groupedByGrade[gradeKey];
+                const sheetRows = [
+                    [`តារាងបូកសរុបកំណត់ត្រាអំណានសិស្សទាំងអស់ - ថ្នាក់ ${gradeKey} (${loggedInAccount.school || ''})`],
+                    [`គ្រូវាយតម្លៃ៖ ${loggedInAccount.nameKh}`, `ឆ្នាំសិក្សា៖ ${loggedInAccount.academicYear || '2025-2026'}`, `ចំនួនសិស្សសរុប៖ ${classStudents.length} នាក់`],
+                    [],
+                    [
+                        'ល.រ', 'អត្តលេខ (StudentID)', 'ឈ្មោះសិស្ស', 'ភេទ', 'ថ្នាក់',
+                        'សៀវភៅអានសរុប', 'ពិន្ទុមធ្យម', 'កាលបរិច្ឆេទអាន', 'ចំណងជើងសៀវភៅ',
+                        'អ្នកនិពន្ធ', 'អ្នកបោះពុម្ព', 'ឆ្នាំបោះពុម្ព', 'ប្រភេទសៀវភៅ',
+                        'សញ្ជាតិ', 'សង្ខេបខ្លឹមសារ', 'ពិន្ទុ', 'មតិកែលម្អរបស់គ្រូ'
+                    ]
+                ];
+
+                let rowCounter = 1;
+                classStudents.forEach(st => {
+                    const stItems = Array.isArray(st.items) ? st.items : [];
+                    const scoredItems = stItems.filter(it => it.score !== '' && it.score !== null && !isNaN(Number(it.score)));
+                    const avgScore = scoredItems.length > 0
+                        ? Number((scoredItems.reduce((s, it) => s + Number(it.score), 0) / scoredItems.length).toFixed(2))
+                        : '';
+
+                    if (stItems.length === 0) {
+                        sheetRows.push([
+                            rowCounter++,
+                            st.studentId || '',
+                            st.nameKh || '',
+                            st.gender || '',
+                            gradeKey,
+                            0,
+                            '',
+                            '-',
+                            'មិនទាន់មានកំណត់ត្រាអំណាន',
+                            '', '', '', '', '', '', '', ''
+                        ]);
+                    } else {
+                        stItems.forEach((it, bookIdx) => {
+                            const catKey = (it.category || 'others').trim().toLowerCase();
+                            sheetRows.push([
+                                rowCounter++,
+                                st.studentId || '',
+                                st.nameKh || '',
+                                st.gender || '',
+                                gradeKey,
+                                bookIdx === 0 ? stItems.length : '',
+                                bookIdx === 0 ? avgScore : '',
+                                it.readDate || '',
+                                it.title || '',
+                                it.author || '',
+                                it.publisher || 'គ្មាន',
+                                it.publishYear || '',
+                                CATEGORY_LABELS_KM[catKey] || it.category || '',
+                                it.nationality || 'ខ្មែរ',
+                                it.summary || '',
+                                it.score !== '' && it.score !== null ? Number(it.score) : '',
+                                it.feedback || ''
+                            ]);
+                        });
+                    }
+                });
+
+                const ws = XLSX.utils.aoa_to_sheet(sheetRows);
+                ws['!cols'] = [
+                    { wch: 6 }, { wch: 16 }, { wch: 22 }, { wch: 8 }, { wch: 8 },
+                    { wch: 14 }, { wch: 12 }, { wch: 14 }, { wch: 28 },
+                    { wch: 20 }, { wch: 16 }, { wch: 12 }, { wch: 24 },
+                    { wch: 12 }, { wch: 42 }, { wch: 10 }, { wch: 28 }
+                ];
+
+                const safeSheetName = `ថ្នាក់_${gradeKey}`.replace(/[\\/?*[\]:]/g, '_').slice(0, 31);
+                XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
+            });
+
+            const fileSuffix = selectedClassFilter === 'ALL' ? gradeKeys.join('_') : selectedClassFilter;
+            const dateStamp = new Date().toISOString().split('T')[0];
+            XLSX.writeFile(wb, `Reading_Class_${fileSuffix}_${dateStamp}.xlsx`);
+            showToast(`បានទាញយកឯកសារ Excel សម្រាប់ថ្នាក់ ${fileSuffix} ជោគជ័យ!`, 'success');
         }
 
         async function syncWithGoogleCloud(manual = false) {
@@ -1585,7 +1835,7 @@
                     if (manual) showToast(`ធ្វើបច្ចុប្បន្នភាពទិន្នន័យថ្នាក់ ${activeProfileUser.grade} ជោគជ័យ!`, 'success');
                 }
             } catch (e) {
-                if (manual) showToast('មានបញ្ហាការតភ្ជាប់ទៅ Google Sheet!', 'error');
+                if (manual) showToast('មានបញ្ហាការតភ្ជាប់!', 'error');
             } finally {
                 if (icon) icon.classList.remove('animate-spin');
             }
