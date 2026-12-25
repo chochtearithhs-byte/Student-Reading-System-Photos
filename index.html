@@ -24,7 +24,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- SheetJS (XLSX) សម្រាប់បង្កើតឯកសារ Excel (.xlsx) ពិតប្រាកដ -->
+    <!-- SheetJS (XLSX) -->
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
     <style>
@@ -125,12 +125,12 @@
                 <input type="hidden" id="loginRoleInput" value="student">
 
                 <div>
-                    <label id="labelAccountName" class="block text-xs font-semibold text-slate-700 mb-1 ml-1">ឈ្មោះសិស្ស (StudentName) *</label>
+                    <label id="labelAccountName" class="block text-xs font-semibold text-slate-700 mb-1 ml-1">ឈ្មោះសិស្ស ឬ អត្តលេខ *</label>
                     <div class="relative">
                         <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
                             <i data-lucide="user" class="w-4 h-4"></i>
                         </span>
-                        <input type="text" id="authStudentName" required placeholder="បញ្ចូលឈ្មោះរបស់អ្នក (ដូចក្នុងបញ្ជី)"
+                        <input type="text" id="authStudentName" required placeholder="បញ្ចូលឈ្មោះ ឬ អត្តលេខ"
                             class="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1B4D3E] shadow-sm">
                     </div>
                 </div>
@@ -182,7 +182,6 @@
 
     <!-- ==================== 2. MAIN DASHBOARD VIEW ==================== -->
     <div id="dashboardView" class="hidden min-h-screen flex flex-col">
-        <!-- Top Navbar -->
         <header class="bg-[#0000FF] text-white h-16 px-4 lg:px-6 flex items-center justify-between sticky top-0 z-40 shadow-md">
             <div class="flex items-center gap-3">
                 <button onclick="toggleSidebar()" class="p-2 rounded-lg hover:bg-white/15 transition">
@@ -239,7 +238,6 @@
         </header>
 
         <div class="flex flex-1 relative">
-            <!-- Sidebar -->
             <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 flex-shrink-0 fixed lg:static inset-y-0 left-0 z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 pt-16 lg:pt-0 flex flex-col justify-between">
                 <div class="p-4 space-y-1.5">
                     <p class="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">ម៉ឺនុយគ្រប់គ្រងអំណាន</p>
@@ -267,10 +265,9 @@
 
             <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/40 z-20 hidden lg:hidden"></div>
 
-            <!-- Main Content -->
             <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6 overflow-x-hidden">
 
-                <!-- ==================== TEACHER SEARCH BY STUDENT ID & CLASS EXCEL EXPORT ==================== -->
+                <!-- ==================== TEACHER SEARCH BY CLASS, STUDENT ID & NAME ==================== -->
                 <div id="teacherControlBar" class="hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -282,11 +279,10 @@
                                     <span class="font-bold text-indigo-950 text-sm sm:text-base">មុខងារគ្រូវាយតម្លៃអំណាន (Evaluator Mode)</span>
                                     <span id="teacherAssignedClassesBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold">ថ្នាក់ទទួលបន្ទុក៖ 7A</span>
                                 </div>
-                                <p class="text-xs text-indigo-700 mt-0.5">ស្វែងរកសិស្សតាម <strong>StudentID</strong> ដើម្បីដាក់ពិន្ទុ ឬទាញយកឯកសារ Excel សិស្សទាំងអស់តាមថ្នាក់។</p>
+                                <p class="text-xs text-indigo-700 mt-0.5">ជ្រើសរើសថ្នាក់ ស្វែងរកសិស្សតាម <strong>ឈ្មោះ ឬ StudentID</strong> ដើម្បីដាក់ពិន្ទុ ឬទាញយក Excel ។</p>
                             </div>
                         </div>
 
-                        <!-- ប៊ូតុងទាញយក Excel សិស្សទាំងអស់ក្នុងថ្នាក់នីមួយៗ (សម្រាប់គ្រូ) -->
                         <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-indigo-200 shadow-xs">
                             <select id="teacherExportClassSelect" class="px-2.5 py-1.5 bg-indigo-50 border border-indigo-200 rounded-lg text-xs font-bold text-indigo-900 focus:outline-none">
                                 <option value="ALL">គ្រប់ថ្នាក់ទទួលបន្ទុក</option>
@@ -300,24 +296,35 @@
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-indigo-200/70">
-                        <div class="md:col-span-5 flex gap-2">
+                        <!-- ជ្រើសរើសថ្នាក់ -->
+                        <div class="md:col-span-3 flex items-center gap-2">
+                            <label class="text-xs font-bold text-indigo-900 whitespace-nowrap">ថ្នាក់៖</label>
+                            <select id="teacherFilterClassSelect" onchange="filterTeacherStudents()"
+                                class="w-full px-3 py-2.5 bg-white border border-indigo-300 rounded-xl text-xs sm:text-sm font-bold text-indigo-900 focus:ring-2 focus:ring-indigo-500 focus:outline-none shadow-xs">
+                                <option value="ALL">គ្រប់ថ្នាក់</option>
+                            </select>
+                        </div>
+
+                        <!-- ស្វែងរកតាម StudentID ឬ ឈ្មោះ -->
+                        <div class="md:col-span-4 flex gap-2">
                             <div class="relative flex-1">
                                 <i data-lucide="search" class="w-4 h-4 text-indigo-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                <input type="text" id="teacherSearchStudentIdInput" oninput="filterTeacherStudentsById()"
+                                <input type="text" id="teacherSearchStudentIdInput" oninput="filterTeacherStudents()"
                                     onkeydown="if(event.key==='Enter'){event.preventDefault();searchAndSelectByStudentId();}"
-                                    placeholder="វាយ StudentID ឬឈ្មោះសិស្ស..."
+                                    placeholder="វាយ StudentID ឬឈ្មោះ..."
                                     class="w-full pl-9 pr-3 py-2.5 bg-white border border-indigo-300 rounded-xl text-xs sm:text-sm font-medium focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                             </div>
                             <button type="button" onclick="searchAndSelectByStudentId()"
-                                class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition whitespace-nowrap">
+                                class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-xs transition whitespace-nowrap">
                                 ស្វែងរក
                             </button>
                         </div>
 
-                        <div class="md:col-span-7 flex items-center gap-2">
-                            <label class="text-xs font-bold text-indigo-900 whitespace-nowrap">បញ្ជីសិស្សក្នុងថ្នាក់៖</label>
+                        <!-- បញ្ជីសិស្សក្នុងថ្នាក់ -->
+                        <div class="md:col-span-5 flex items-center gap-2">
+                            <label class="text-xs font-bold text-indigo-900 whitespace-nowrap">សិស្ស៖</label>
                             <select id="teacherStudentSelect" onchange="handleTeacherTargetChange(this.value)"
-                                class="w-full px-3.5 py-2.5 bg-white border border-indigo-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none shadow-xs">
+                                class="w-full px-3 py-2.5 bg-white border border-indigo-300 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:outline-none shadow-xs">
                             </select>
                         </div>
                     </div>
@@ -325,7 +332,6 @@
 
                 <!-- ==================== SECTION A: STUDENT PROFILE & READING LOGS ==================== -->
                 <div id="sectionPortfolio" class="space-y-6">
-                    <!-- Profile Banner -->
                     <div class="rounded-2xl bg-gradient-to-r from-[#143d30] via-[#1B4D3E] to-[#235e4c] text-white p-6 sm:p-8 shadow-lg relative overflow-hidden">
                         <div class="flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10">
                             <div class="relative flex flex-col items-center">
@@ -368,7 +374,6 @@
                         </div>
                     </div>
 
-                    <!-- Role Permission Status Banner -->
                     <div id="statusBannerCard" class="bg-white rounded-2xl border-l-4 border-emerald-500 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div class="flex items-start sm:items-center gap-3.5">
                             <div id="statusBannerIconBox" class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0">
@@ -385,7 +390,6 @@
                             </div>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
-                            <!-- ប៊ូតុងទាញយក Excel សិស្សម្នាក់ៗ -->
                             <button type="button" onclick="exportSingleStudentExcel()" class="px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-300 text-xs sm:text-sm font-semibold shadow-xs flex items-center justify-center gap-2 transition">
                                 <i data-lucide="file-spreadsheet" class="w-4 h-4 text-emerald-700"></i>
                                 <span>ទាញយក Excel សិស្សនេះ</span>
@@ -398,7 +402,6 @@
                         </div>
                     </div>
 
-                    <!-- Pill Navigation Tabs -->
                     <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200/80 overflow-x-auto">
                         <div class="flex items-center gap-1.5 min-w-max">
                             <button onclick="switchPortfolioTab('all')" id="tabBtn_all" class="tab-pill tab-pill-active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
@@ -438,7 +441,6 @@
                         </div>
                     </div>
 
-                    <!-- ==================== TAB: READING RECORDS TABLE ==================== -->
                     <div id="tabPanel_items" class="space-y-4">
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                             <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -457,7 +459,6 @@
                                                class="pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#1B4D3E] focus:outline-none">
                                     </div>
 
-                                    <!-- ប៊ូតុងទាញយក Excel សិស្សម្នាក់ៗ -->
                                     <button type="button" onclick="exportSingleStudentExcel()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1.5 transition">
                                         <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                                         <span>Excel សិស្សម្នាក់នេះ</span>
@@ -506,7 +507,6 @@
                         </div>
                     </div>
 
-                    <!-- ==================== TAB: PERSONAL DETAILS FORM ==================== -->
                     <div id="tabPanel_personal" class="hidden space-y-6">
                         <form id="personalInfoForm" onsubmit="savePersonalInfo(event)" class="space-y-6">
                             <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
@@ -730,14 +730,11 @@
 
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
-        // ==================== PWA SERVICE WORKER & INSTALL PROMPT ====================
         let deferredInstallPrompt = null;
 
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js')
-                    .then(reg => console.log('Service Worker Registered:', reg.scope))
-                    .catch(err => console.warn('Service Worker Registration Failed:', err));
+                navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW Error:', err));
             });
         }
 
@@ -766,13 +763,11 @@
             }
             deferredInstallPrompt.prompt();
             const { outcome } = await deferredInstallPrompt.userChoice;
-            if (outcome === 'accepted') {
-                deferredInstallPrompt = null;
-            }
+            if (outcome === 'accepted') deferredInstallPrompt = null;
         }
 
         // ==================== CORE APP CONFIGURATION ====================
-        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzMqGOtfIPp8dVnusSNrFbNQnly1Q4vhtio_ZFKJpB8nVvJ-g1Z_eFRd35dfpJVzFVm/exec';
+        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxCta_thA9YC7gqybslosv2XBx-JWccKX16Wg52msqnSQ_SetvNuB08q1HzsVxI_Mmn/exec';
         const STORAGE_KEY_USERS = 'moeys_reading_users_v2';
         const STORAGE_KEY_SESSION = 'moeys_reading_session_v2';
 
@@ -792,56 +787,51 @@
         async function postToGAS(payload) {
             const response = await fetch(DEFAULT_GAS_URL, {
                 method: 'POST',
-                headers: {
-                    'Content-Type': 'text/plain;charset=utf-8'
-                },
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload)
             });
             const text = await response.text();
             try {
                 return JSON.parse(text);
             } catch (e) {
-                console.error('Invalid JSON from GAS:', text);
                 throw new Error('ការឆ្លើយតបមិនត្រឹមត្រូវ');
             }
         }
 
         const DEMO_STUDENT = {
             studentId: '19671',
-            nameKh: 'ជុច ធារិត',
+            nameKh: 'កេស្សា នារដ្ឋ',
             school: 'វិទ្យាល័យ ព្រះអង្គឌួង',
             passcode: '1234',
             grade: '7A',
-            gender: 'ប្រុស',
+            gender: 'ស្រី',
             dob: '2013-05-12',
             phone: '0975178110',
             photo: '',
             academicYear: '2025-2026',
             role: 'student',
-            items: [
-                {
-                    id: 'BOOK-001',
-                    readDate: '2026-03-01',
-                    title: 'អាថ៌កំបាំងនៃអង្គរ',
-                    author: 'វិច្ឆិកា',
-                    publisher: 'ប៉ារីសយោង',
-                    publishYear: '1993',
-                    category: 'history',
-                    nationality: 'ខ្មែរ',
-                    summary: 'ដោយការបង្ហាញនូវប្រវត្តិសាស្ត្រដ៏រុងរឿងនៃអាណាចក្រខ្មែរ និងស្ថាបត្យកម្មប្រាសាទបុរាណ។',
-                    score: '',
-                    feedback: ''
-                }
-            ]
+            items: [{
+                id: 'BOOK-001',
+                readDate: '2026-03-01',
+                title: 'អាថ៌កំបាំងនៃអង្គរ',
+                author: 'វិច្ឆិកា',
+                publisher: 'ប៉ារីសយោង',
+                publishYear: '1993',
+                category: 'history',
+                nationality: 'ខ្មែរ',
+                summary: 'ដោយការបង្ហាញនូវប្រវត្តិសាស្ត្រដ៏រុងរឿងនៃអាណាចក្រខ្មែរ។',
+                score: '',
+                feedback: ''
+            }]
         };
 
         const DEMO_TEACHER = {
-            studentId: 'TCH-7A',
-            nameKh: 'ម៉ៅ នីរុន',
+            studentId: '19670',
+            nameKh: 'សួស ភក្តី',
             school: 'វិទ្យាល័យ ព្រះអង្គឌួង',
-            passcode: '9999',
-            grade: '7A',
-            assignedClasses: ['7A'],
+            passcode: '168',
+            grade: 'All',
+            assignedClasses: ['ALL'],
             gender: 'ប្រុស',
             phone: '012345678',
             photo: '',
@@ -868,6 +858,7 @@
         function isStudentInTeacherAssignedClasses(studentGrade) {
             if (!isTeacherAccount()) return false;
             const allowedList = getTeacherAllowedClassesList();
+            if (allowedList.includes('ALL') || allowedList.length === 0) return true;
             return allowedList.includes(String(studentGrade || '').trim().toUpperCase());
         }
 
@@ -903,13 +894,8 @@
             }
         }
 
-        function getUsers() {
-            return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || '[]');
-        }
-
-        function saveUsers(users) {
-            localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
-        }
+        function getUsers() { return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || '[]'); }
+        function saveUsers(users) { localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users)); }
 
         function processImageFile(file, callback) {
             if (!file || !file.type.startsWith('image/')) {
@@ -922,20 +908,11 @@
                 img.onload = function () {
                     const canvas = document.createElement('canvas');
                     const maxSize = 280;
-                    let width = img.width;
-                    let height = img.height;
-
-                    if (width > height && width > maxSize) {
-                        height *= maxSize / width;
-                        width = maxSize;
-                    } else if (height > maxSize) {
-                        width *= maxSize / height;
-                        height = maxSize;
-                    }
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
+                    let width = img.width, height = img.height;
+                    if (width > height && width > maxSize) { height *= maxSize / width; width = maxSize; }
+                    else if (height > maxSize) { width *= maxSize / height; height = maxSize; }
+                    canvas.width = width; canvas.height = height;
+                    canvas.getContext('2d').drawImage(img, 0, 0, width, height);
                     callback(canvas.toDataURL('image/jpeg', 0.75));
                 };
                 img.src = e.target.result;
@@ -946,7 +923,6 @@
         function handleProfilePhotoUpload(event) {
             const file = event.target.files[0];
             if (!file || !activeProfileUser) return;
-
             showToast('កំពុងផ្ទុករូបភាពសិស្ស...', 'info');
             processImageFile(file, async function (compressedBase64) {
                 activeProfileUser.photo = compressedBase64;
@@ -956,12 +932,8 @@
                     document.getElementById('navAvatar').src = compressedBase64;
                 }
                 upsertLocalUser(activeProfileUser);
-
                 try {
-                    const data = await postToGAS({
-                        action: 'updatePhoto',
-                        student: { studentId: activeProfileUser.studentId, photo: compressedBase64 }
-                    });
+                    const data = await postToGAS({ action: 'updatePhoto', student: { studentId: activeProfileUser.studentId, photo: compressedBase64 } });
                     if (data.status === 'success') {
                         if (data.photoUrl) {
                             activeProfileUser.photo = data.photoUrl;
@@ -969,11 +941,9 @@
                             upsertLocalUser(activeProfileUser);
                         }
                         showToast('បានរក្សាទុករូបភាពបានជោគជ័យ!', 'success');
-                    } else {
-                        showToast('មានបញ្ហា: ' + (data.message || ''), 'error');
                     }
                 } catch (err) {
-                    showToast('បញ្ជូនរូបភាពមិនបានសម្រេច (សូមត្រួតពិនិត្យឡើងវិញ)', 'error');
+                    showToast('បញ្ជូនរូបភាពមិនបានសម្រេច', 'error');
                 }
             });
         }
@@ -981,7 +951,6 @@
         function handleAccountPhotoUpload(event) {
             const file = event.target.files[0];
             if (!file || !loggedInAccount) return;
-
             showToast('កំពុងផ្ទុករូបភាពគណនីរបស់អ្នក...', 'info');
             processImageFile(file, async function (compressedBase64) {
                 loggedInAccount.photo = compressedBase64;
@@ -991,20 +960,11 @@
                     document.getElementById('bannerPhoto').src = compressedBase64;
                 }
                 upsertLocalUser(loggedInAccount);
-
                 try {
-                    const data = await postToGAS({
-                        action: 'updatePhoto',
-                        student: { studentId: loggedInAccount.studentId, photo: compressedBase64 }
-                    });
+                    const data = await postToGAS({ action: 'updatePhoto', student: { studentId: loggedInAccount.studentId, photo: compressedBase64 } });
                     if (data.status === 'success') {
-                        if (data.photoUrl) {
-                            loggedInAccount.photo = data.photoUrl;
-                            upsertLocalUser(loggedInAccount);
-                        }
+                        if (data.photoUrl) { loggedInAccount.photo = data.photoUrl; upsertLocalUser(loggedInAccount); }
                         showToast('បានប្តូររូបភាពគណនីជោគជ័យ!', 'success');
-                    } else {
-                        showToast('មានបញ្ហា: ' + (data.message || ''), 'error');
                     }
                 } catch (err) {
                     showToast('បញ្ជូនរូបភាពមិនបានសម្រេច!', 'error');
@@ -1021,20 +981,20 @@
             if (role === 'teacher') {
                 btnTeacher.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow flex items-center justify-center gap-1.5 transition';
                 btnStudent.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition';
-                labelName.textContent = 'ឈ្មោះគ្រូវាយតម្លៃ (Teacher Name) *';
+                labelName.textContent = 'ឈ្មោះគ្រូវាយតម្លៃ ឬ អត្តលេខ *';
             } else {
                 btnStudent.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-[#1B4D3E] text-white shadow flex items-center justify-center gap-1.5 transition';
                 btnTeacher.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition';
-                labelName.textContent = 'ឈ្មោះសិស្ស (StudentName) *';
+                labelName.textContent = 'ឈ្មោះសិស្ស ឬ អត្តលេខ *';
             }
         }
 
         function fillAndLoginDemo(role) {
             selectLoginRole(role);
             if (role === 'teacher') {
-                document.getElementById('authStudentName').value = 'ម៉ៅ នីរុន';
+                document.getElementById('authStudentName').value = 'សួស ភក្តី';
                 document.getElementById('authSchoolName').value = 'វិទ្យាល័យ ព្រះអង្គឌួង';
-                document.getElementById('authPasscode').value = '9999';
+                document.getElementById('authPasscode').value = '168';
             } else {
                 document.getElementById('authStudentName').value = 'កេស្សា នារដ្ឋ';
                 document.getElementById('authSchoolName').value = 'វិទ្យាល័យ ព្រះអង្គឌួង';
@@ -1060,15 +1020,12 @@
                 });
 
                 if (data.status === 'success') {
-                    const userObj = {
-                        ...data.student,
-                        role: role,
-                        items: data.items || []
-                    };
+                    const serverRole = data.student.role || role;
+                    const userObj = { ...data.student, role: serverRole, items: data.items || [] };
                     loggedInAccount = userObj;
                     upsertLocalUser(userObj);
 
-                    if (role === 'teacher') {
+                    if (serverRole === 'teacher') {
                         const allFromServer = data.allStudents || [];
                         teacherStudentsList = allFromServer.filter(st => isStudentInTeacherAssignedClasses(st.grade));
                         teacherStudentsList.forEach(st => upsertLocalUser(st));
@@ -1086,10 +1043,10 @@
                 }
             } catch (err) {
                 const users = getUsers();
-                const localMatch = users.find(u => u.role === role && u.nameKh === nameInput && u.passcode === passInput);
+                const localMatch = users.find(u => (u.nameKh === nameInput || u.studentId === nameInput) && u.passcode === passInput);
                 if (localMatch) {
                     loggedInAccount = localMatch;
-                    if (role === 'teacher') {
+                    if (localMatch.role === 'teacher') {
                         teacherStudentsList = users.filter(u => u.role === 'student' && isStudentInTeacherAssignedClasses(u.grade));
                         activeProfileUser = teacherStudentsList[0] || localMatch;
                     } else {
@@ -1104,19 +1061,14 @@
         }
 
         function loginSuccess() {
-            localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify({
-                nameKh: loggedInAccount.nameKh,
-                role: loggedInAccount.role
-            }));
+            localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify({ nameKh: loggedInAccount.nameKh, role: loggedInAccount.role }));
             showDashboard();
             showToast(`ស្វាគមន៍ ${loggedInAccount.nameKh} (${isTeacherAccount() ? 'គ្រូវាយតម្លៃ' : 'សិស្ស'})!`, 'success');
         }
 
         function logout() {
             localStorage.removeItem(STORAGE_KEY_SESSION);
-            loggedInAccount = null;
-            activeProfileUser = null;
-            teacherStudentsList = [];
+            loggedInAccount = null; activeProfileUser = null; teacherStudentsList = [];
             showAuthView();
         }
 
@@ -1136,6 +1088,38 @@
             lucide.createIcons();
         }
 
+        function getAvailableClassesForTeacher() {
+            const set = new Set();
+            const allowed = getTeacherAllowedClassesList();
+            if (!allowed.includes('ALL')) {
+                allowed.forEach(c => set.add(c));
+            }
+            teacherStudentsList.forEach(st => {
+                if (st.grade) set.add(String(st.grade).trim().toUpperCase());
+            });
+            return Array.from(set).sort();
+        }
+
+        function populateTeacherClassDropdowns() {
+            const classes = getAvailableClassesForTeacher();
+            const filterSelect = document.getElementById('teacherFilterClassSelect');
+            const exportSelect = document.getElementById('teacherExportClassSelect');
+
+            const currentFilterVal = filterSelect ? filterSelect.value : 'ALL';
+            const optHtml = `<option value="ALL">គ្រប់ថ្នាក់ (${classes.length})</option>` +
+                classes.map(cls => `<option value="${escapeHtml(cls)}">ថ្នាក់ ${escapeHtml(cls)}</option>`).join('');
+
+            if (filterSelect) {
+                filterSelect.innerHTML = optHtml;
+                if (classes.includes(currentFilterVal) || currentFilterVal === 'ALL') {
+                    filterSelect.value = currentFilterVal;
+                }
+            }
+            if (exportSelect) {
+                exportSelect.innerHTML = optHtml;
+            }
+        }
+
         function applyRolePermissionsUI() {
             const isTeacher = isTeacherAccount();
             document.getElementById('navRoleLabel').textContent = isTeacher ? 'គ្រូវាយតម្លៃ' : 'សិស្ស';
@@ -1147,36 +1131,21 @@
 
             if (isTeacher) {
                 teacherBar.classList.remove('hidden');
-                if (statAllClassBtn) {
-                    statAllClassBtn.classList.remove('hidden');
-                    statAllClassBtn.classList.add('flex');
-                }
+                if (statAllClassBtn) { statAllClassBtn.classList.remove('hidden'); statAllClassBtn.classList.add('flex'); }
 
                 const allowedClasses = getTeacherAllowedClassesList();
-                const assignedText = allowedClasses.length > 0 ? allowedClasses.join(', ') : (loggedInAccount.grade || '7A');
+                const assignedText = allowedClasses.includes('ALL') ? 'គ្រប់ថ្នាក់ (All)' : (allowedClasses.join(', ') || loggedInAccount.grade || '7A');
                 document.getElementById('teacherAssignedClassesBadge').textContent = `ថ្នាក់ទទួលបន្ទុក៖ ${assignedText}`;
 
-                // បំពេញជម្រើសថ្នាក់សម្រាប់ទាញយក Excel របស់គ្រូ
-                const exportClassSelect = document.getElementById('teacherExportClassSelect');
-                if (exportClassSelect) {
-                    let optHtml = `<option value="ALL">គ្រប់ថ្នាក់ (${assignedText})</option>`;
-                    allowedClasses.forEach(cls => {
-                        optHtml += `<option value="${escapeHtml(cls)}">ថ្នាក់ ${escapeHtml(cls)}</option>`;
-                    });
-                    exportClassSelect.innerHTML = optHtml;
-                }
-
-                renderTeacherStudentDropdown(teacherStudentsList);
+                populateTeacherClassDropdowns();
+                filterTeacherStudents();
 
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-semibold';
-                badge.textContent = `សិទ្ធិគ្រូវាយតម្លៃ (ថ្នាក់ ${assignedText})`;
-                desc.textContent = 'លោកគ្រូ/អ្នកគ្រូ អាចស្វែងរកតាម StudentID និងកែប្រែព័ត៌មានទាំងអស់ ព្រមទាំងទាញយក Excel សិស្សទាំងអស់ក្នុងថ្នាក់នីមួយៗ។';
+                badge.textContent = `សិទ្ធិគ្រូវាយតម្លៃ (${assignedText})`;
+                desc.textContent = 'លោកគ្រូ/អ្នកគ្រូ អាចជ្រើសរើសថ្នាក់ ស្វែងរកសិស្សតាមឈ្មោះ ឬ StudentID និងកែប្រែព័ត៌មាន/ដាក់ពិន្ទុ ព្រមទាំងទាញយក Excel ។';
             } else {
                 teacherBar.classList.add('hidden');
-                if (statAllClassBtn) {
-                    statAllClassBtn.classList.add('hidden');
-                    statAllClassBtn.classList.remove('flex');
-                }
+                if (statAllClassBtn) { statAllClassBtn.classList.add('hidden'); statAllClassBtn.classList.remove('flex'); }
                 badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-xs font-semibold';
                 badge.textContent = 'សិទ្ធិសិស្ស (កែប្រែបានលើកលែងពិន្ទុ និងមតិគ្រូ)';
                 desc.textContent = 'សិស្សអាចកែប្រែព័ត៌មានផ្ទាល់ខ្លួន កំណត់ត្រាសៀវភៅ និងទាញយកឯកសារ Excel របស់ខ្លួន លើកលែងតែប្រអប់ "ពិន្ទុ" និង "មតិកែលម្អ" ដែលកំណត់ដោយគ្រូ។';
@@ -1186,63 +1155,60 @@
         function renderTeacherStudentDropdown(list) {
             const select = document.getElementById('teacherStudentSelect');
             if (!select) return;
-
             if (!list || list.length === 0) {
-                select.innerHTML = `<option value="">-- មិនមានសិស្សក្នុងថ្នាក់ទទួលបន្ទុកទេ (សូមចុច Sync) --</option>`;
+                select.innerHTML = `<option value="">-- មិនមានសិស្សក្នុងថ្នាក់នេះទេ (សូមចុច Sync) --</option>`;
                 return;
             }
-
-            let html = '';
-            list.forEach(st => {
+            select.innerHTML = list.map(st => {
                 const selected = (activeProfileUser && String(activeProfileUser.studentId) === String(st.studentId)) ? 'selected' : '';
-                html += `<option value="${escapeHtml(st.studentId)}" ${selected}>ID: ${escapeHtml(st.studentId)} | ${escapeHtml(st.nameKh)} (ថ្នាក់ ${escapeHtml(st.grade)})</option>`;
-            });
-            select.innerHTML = html;
+                return `<option value="${escapeHtml(st.studentId)}" ${selected}>${escapeHtml(st.studentId)} | ${escapeHtml(st.nameKh)} (${escapeHtml(st.grade)})</option>`;
+            }).join('');
         }
 
-        function filterTeacherStudentsById() {
-            const query = (document.getElementById('teacherSearchStudentIdInput').value || '').trim().toLowerCase();
-            const filtered = teacherStudentsList.filter(st =>
-                String(st.studentId || '').toLowerCase().includes(query) ||
-                String(st.nameKh || '').toLowerCase().includes(query)
-            );
+        function filterTeacherStudents() {
+            const selectedClass = (document.getElementById('teacherFilterClassSelect')?.value || 'ALL').toUpperCase();
+            const query = (document.getElementById('teacherSearchStudentIdInput')?.value || '').trim().toLowerCase();
+
+            const filtered = teacherStudentsList.filter(st => {
+                const matchClass = selectedClass === 'ALL' || String(st.grade || '').trim().toUpperCase() === selectedClass;
+                const matchQuery = !query ||
+                    String(st.studentId || '').toLowerCase().includes(query) ||
+                    String(st.nameKh || '').toLowerCase().includes(query);
+                return matchClass && matchQuery;
+            });
+
             renderTeacherStudentDropdown(filtered);
-            if (filtered.length === 1) {
+            if (filtered.length > 0 && (!activeProfileUser || !filtered.some(s => String(s.studentId) === String(activeProfileUser.studentId)))) {
                 handleTeacherTargetChange(filtered[0].studentId);
             }
         }
 
         function searchAndSelectByStudentId() {
+            const selectedClass = (document.getElementById('teacherFilterClassSelect')?.value || 'ALL').toUpperCase();
             const query = (document.getElementById('teacherSearchStudentIdInput').value || '').trim().toLowerCase();
-            if (!query) {
-                renderTeacherStudentDropdown(teacherStudentsList);
-                return;
-            }
-            const found = teacherStudentsList.find(st => String(st.studentId).trim().toLowerCase() === query)
-                       || teacherStudentsList.find(st => String(st.studentId).toLowerCase().includes(query) || String(st.nameKh).toLowerCase().includes(query));
+            if (!query) { filterTeacherStudents(); return; }
+
+            const pool = teacherStudentsList.filter(st => selectedClass === 'ALL' || String(st.grade || '').trim().toUpperCase() === selectedClass);
+            const found = pool.find(st => String(st.studentId).trim().toLowerCase() === query)
+                       || pool.find(st => String(st.studentId).toLowerCase().includes(query) || String(st.nameKh).toLowerCase().includes(query));
 
             if (found) {
-                renderTeacherStudentDropdown(teacherStudentsList);
+                renderTeacherStudentDropdown(pool);
                 document.getElementById('teacherStudentSelect').value = found.studentId;
                 handleTeacherTargetChange(found.studentId);
             } else {
-                showToast(`រកមិនឃើញសិស្ស "${query}" នៅក្នុងថ្នាក់ដែលលោកគ្រូទទួលបន្ទុកទេ!`, 'warning');
+                showToast(`រកមិនឃើញសិស្ស "${query}" ក្នុងថ្នាក់ដែលបានជ្រើសរើសទេ!`, 'warning');
             }
         }
 
         async function handleTeacherTargetChange(selectedStudentId) {
             const foundStudent = teacherStudentsList.find(s => String(s.studentId) === String(selectedStudentId));
             if (!foundStudent) return;
-
             if (!isStudentInTeacherAssignedClasses(foundStudent.grade)) {
                 showToast('លោកគ្រូមិនមានសិទ្ធិវាយតម្លៃសិស្សក្រៅថ្នាក់ទទួលបន្ទុកទេ!', 'error');
                 return;
             }
-
-            activeProfileUser = {
-                ...foundStudent,
-                items: foundStudent.items || []
-            };
+            activeProfileUser = { ...foundStudent, items: foundStudent.items || [] };
             populateDashboardData();
             renderPortfolioTable();
             await syncWithGoogleCloud(false);
@@ -1285,8 +1251,7 @@
             const counts = { educational: 0, literature: 0, history: 0, others: 0 };
             items.forEach(it => {
                 const cat = (it.category || 'others').trim().toLowerCase();
-                if (counts[cat] !== undefined) counts[cat]++;
-                else counts.others++;
+                if (counts[cat] !== undefined) counts[cat]++; else counts.others++;
             });
             document.getElementById('countBadge_all').textContent = items.length;
             document.getElementById('countBadge_educational').textContent = counts.educational;
@@ -1337,18 +1302,10 @@
             });
 
             tbody.innerHTML = '';
-            if (filtered.length === 0) {
-                emptyState.classList.remove('hidden');
-                return;
-            }
+            if (filtered.length === 0) { emptyState.classList.remove('hidden'); return; }
             emptyState.classList.add('hidden');
 
-            const catLabels = {
-                educational: 'អប់រំបណ្ដុះគំនិត',
-                literature: 'អក្សរសិល្ប៍',
-                history: 'ប្រវត្តិសាស្ត្រ',
-                others: 'ផ្សេងៗ'
-            };
+            const catLabels = { educational: 'អប់រំបណ្ដុះគំនិត', literature: 'អក្សរសិល្ប៍', history: 'ប្រវត្តិសាស្ត្រ', others: 'ផ្សេងៗ' };
 
             filtered.forEach(item => {
                 const catKey = (item.category || 'others').trim().toLowerCase();
@@ -1375,9 +1332,7 @@
                     <td class="py-3 px-2.5 text-center bg-amber-50/60 font-bold text-amber-800">
                         ${hasScore ? `<span class="px-2.5 py-1 rounded-full bg-amber-500 text-white">${escapeHtml(item.score)}</span>` : '<span class="text-slate-400">រង់ចាំ</span>'}
                     </td>
-                    <td class="py-3 px-2.5 bg-amber-50/60 text-slate-700 max-w-[180px]">
-                        ${escapeHtml(item.feedback || '---')}
-                    </td>
+                    <td class="py-3 px-2.5 bg-amber-50/60 text-slate-700 max-w-[180px]">${escapeHtml(item.feedback || '---')}</td>
                     <td class="py-3 px-2.5 text-center whitespace-nowrap sticky right-0 bg-white group-hover:bg-slate-50 shadow-[-4px_0_8px_rgba(0,0,0,0.05)]">
                         <div class="inline-flex items-center gap-1">
                             <button onclick="openItemModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg ${isTeacher ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'} text-xs font-semibold inline-flex items-center gap-1">
@@ -1440,14 +1395,11 @@
             lucide.createIcons();
         }
 
-        function closeItemModal() {
-            document.getElementById('itemModal').classList.add('hidden');
-        }
+        function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); }
 
         async function handleSaveItem(e) {
             e.preventDefault();
             const isTeacher = isTeacherAccount();
-
             if (isTeacher && !isStudentInTeacherAssignedClasses(activeProfileUser.grade)) {
                 showToast('លោកគ្រូមិនមានសិទ្ធិវាយតម្លៃសិស្សក្រៅថ្នាក់ដែលបានកំណត់ទេ!', 'error');
                 return;
@@ -1455,9 +1407,6 @@
 
             const editId = document.getElementById('editItemId').value;
             const existingItem = editId ? (activeProfileUser.items || []).find(i => i.id === editId) : null;
-
-            const finalScore = isTeacher ? document.getElementById('bookScore').value.trim() : (existingItem ? existingItem.score : '');
-            const finalFeedback = isTeacher ? document.getElementById('bookFeedback').value.trim() : (existingItem ? existingItem.feedback : '');
 
             const itemObj = {
                 id: editId || ('BOOK-' + Date.now().toString().slice(-6)),
@@ -1472,8 +1421,8 @@
                 category: document.getElementById('bookCategory').value,
                 nationality: document.getElementById('bookNationality').value.trim() || 'ខ្មែរ',
                 summary: document.getElementById('bookSummary').value.trim(),
-                score: finalScore,
-                feedback: finalFeedback
+                score: isTeacher ? document.getElementById('bookScore').value.trim() : (existingItem ? existingItem.score : ''),
+                feedback: isTeacher ? document.getElementById('bookFeedback').value.trim() : (existingItem ? existingItem.feedback : '')
             };
 
             if (!activeProfileUser.items) activeProfileUser.items = [];
@@ -1489,7 +1438,7 @@
             renderPortfolioTable();
             closeItemModal();
 
-            showToast(`កំពុងរក្សាទុកក្នងថ្នាក់ ${activeProfileUser.grade}...`, 'info');
+            showToast(`កំពុងរក្សាទុកក្នុងថ្នាក់ ${activeProfileUser.grade}...`, 'info');
             try {
                 const data = await postToGAS({
                     action: 'saveReadingItem',
@@ -1500,14 +1449,10 @@
                     studentName: activeProfileUser.nameKh,
                     item: itemObj
                 });
-
-                if (data.status === 'success') {
-                    showToast(`បានរក្សាទុកក្នុងថ្នាក់ ${activeProfileUser.grade} ជោគជ័យ!`, 'success');
-                } else {
-                    showToast(data.message || 'មានបញ្ហាក្នុងការរក្សាទុក!', 'error');
-                }
+                if (data.status === 'success') showToast(`បានរក្សាទុកក្នុងថ្នាក់ ${activeProfileUser.grade} ជោគជ័យ!`, 'success');
+                else showToast(data.message || 'មានបញ្ហាក្នុងការរក្សាទុក!', 'error');
             } catch (err) {
-                showToast('បញ្ជូនមិនបានសម្រេច (សូមត្រួតពិនិត្យ)', 'error');
+                showToast('បញ្ជូនមិនបានសម្រេច', 'error');
             }
         }
 
@@ -1530,16 +1475,9 @@
             populateDashboardData();
 
             try {
-                const data = await postToGAS({
-                    action: 'updateProfile',
-                    actorRole: getUserRole(),
-                    student: activeProfileUser
-                });
-                if (data.status === 'success') {
-                    showToast('បានរក្សាទុកព័ត៌មានលម្អិតជោគជ័យ!', 'success');
-                } else {
-                    showToast(data.message || 'មានបញ្ហា!', 'error');
-                }
+                const data = await postToGAS({ action: 'updateProfile', actorRole: getUserRole(), student: activeProfileUser });
+                if (data.status === 'success') showToast('បានរក្សាទុកព័ត៌មានលម្អិតជោគជ័យ!', 'success');
+                else showToast(data.message || 'មានបញ្ហា!', 'error');
             } catch (err) {
                 showToast('រក្សាទុកក្នុងម៉ាស៊ីនជោគជ័យ (Offline)!', 'warning');
             }
@@ -1553,29 +1491,19 @@
                 populateDashboardData();
                 renderPortfolioTable();
                 closeConfirmModal();
-
                 try {
-                    await postToGAS({
-                        action: 'deleteReadingItem',
-                        actorRole: getUserRole(),
-                        targetSheetGrade: activeProfileUser.grade,
-                        itemId: itemId
-                    });
+                    await postToGAS({ action: 'deleteReadingItem', actorRole: getUserRole(), targetSheetGrade: activeProfileUser.grade, itemId: itemId });
                 } catch (e) {}
                 showToast('បានលុបកំណត់ត្រាសៀវភៅរួចរាល់!', 'info');
             };
         }
 
-        function closeConfirmModal() {
-            document.getElementById('confirmModal').classList.add('hidden');
-        }
+        function closeConfirmModal() { document.getElementById('confirmModal').classList.add('hidden'); }
 
         function renderStatisticsDashboard() {
             const items = (activeProfileUser && activeProfileUser.items) ? activeProfileUser.items : [];
             const evaluated = items.filter(i => i.score !== '' && i.score !== null && !isNaN(Number(i.score)));
-            const avg = evaluated.length
-                ? (evaluated.reduce((sum, i) => sum + Number(i.score), 0) / evaluated.length).toFixed(1)
-                : '0.0';
+            const avg = evaluated.length ? (evaluated.reduce((sum, i) => sum + Number(i.score), 0) / evaluated.length).toFixed(1) : '0.0';
 
             document.getElementById('statTotalBooks').textContent = items.length;
             document.getElementById('statEvaluatedCount').textContent = evaluated.length;
@@ -1583,10 +1511,7 @@
             document.getElementById('statPendingCount').textContent = items.length - evaluated.length;
 
             const counts = { educational: 0, literature: 0, history: 0, others: 0 };
-            items.forEach(i => {
-                const c = (i.category || 'others').toLowerCase();
-                if (counts[c] !== undefined) counts[c]++; else counts.others++;
-            });
+            items.forEach(i => { const c = (i.category || 'others').toLowerCase(); if (counts[c] !== undefined) counts[c]++; else counts.others++; });
 
             const ctx = document.getElementById('categoryDoughnutChart').getContext('2d');
             if (categoryChartInstance) categoryChartInstance.destroy();
@@ -1594,124 +1519,54 @@
                 type: 'doughnut',
                 data: {
                     labels: ['អប់រំបណ្ដុះគំនិត', 'អក្សរសិល្ប៍', 'ប្រវត្តិសាស្ត្រ', 'ផ្សេងៗ'],
-                    datasets: [{
-                        data: [counts.educational, counts.literature, counts.history, counts.others],
-                        backgroundColor: ['#1B4D3E', '#E11D48', '#D97706', '#2563EB']
-                    }]
+                    datasets: [{ data: [counts.educational, counts.literature, counts.history, counts.others], backgroundColor: ['#1B4D3E', '#E11D48', '#D97706', '#2563EB'] }]
                 },
                 options: { responsive: true, maintainAspectRatio: false }
             });
         }
 
-        // ==================== 1. EXPORT EXCEL FOR SINGLE STUDENT (.xlsx) ====================
         function exportSingleStudentExcel() {
-            if (!activeProfileUser) return;
-            if (typeof XLSX === 'undefined') {
-                showToast('កំពុងផ្ទុក សូមព្យាយាមម្តងទៀត!', 'error');
-                return;
-            }
-
+            if (!activeProfileUser || typeof XLSX === 'undefined') return;
             const items = activeProfileUser.items || [];
             const rows = [
                 ['របាយការណ៍កំណត់ត្រាអំណានសិស្សប្រចាំឆ្នាំសិក្សា ' + (activeProfileUser.academicYear || '2025-2026')],
                 ['ឈ្មោះសិស្ស៖ ' + activeProfileUser.nameKh, 'អត្តលេខ៖ ' + activeProfileUser.studentId, 'ថ្នាក់៖ ' + activeProfileUser.grade, 'សាលារៀន៖ ' + activeProfileUser.school],
                 [],
-                [
-                    'ល.រ', 'កាលបរិច្ឆេទអាន', 'ឈ្មោះសិស្ស', 'អត្តលេខ', 'ថ្នាក់',
-                    'ចំណងជើងសៀវភៅ', 'អ្នកនិពន្ធ', 'អ្នកបោះពុម្ព', 'ឆ្នាំបោះពុម្ព',
-                    'ប្រភេទសៀវភៅ', 'សញ្ជាតិ', 'សង្ខេបខ្លឹមសារ', 'ពិន្ទុ', 'មតិកែលម្អរបស់គ្រូ'
-                ]
+                ['ល.រ', 'កាលបរិច្ឆេទអាន', 'ឈ្មោះសិស្ស', 'អត្តលេខ', 'ថ្នាក់', 'ចំណងជើងសៀវភៅ', 'អ្នកនិពន្ធ', 'អ្នកបោះពុម្ព', 'ឆ្នាំបោះពុម្ព', 'ប្រភេទសៀវភៅ', 'សញ្ជាតិ', 'សង្ខេបខ្លឹមសារ', 'ពិន្ទុ', 'មតិកែលម្អរបស់គ្រូ']
             ];
-
             if (items.length === 0) {
                 rows.push(['', '', activeProfileUser.nameKh, activeProfileUser.studentId, activeProfileUser.grade, 'មិនទាន់មានកំណត់ត្រាអំណាន', '', '', '', '', '', '', '', '']);
             } else {
                 items.forEach((it, idx) => {
                     const catKey = (it.category || 'others').trim().toLowerCase();
-                    rows.push([
-                        idx + 1,
-                        it.readDate || '',
-                        activeProfileUser.nameKh,
-                        activeProfileUser.studentId,
-                        activeProfileUser.grade,
-                        it.title || '',
-                        it.author || '',
-                        it.publisher || 'គ្មាន',
-                        it.publishYear || '',
-                        CATEGORY_LABELS_KM[catKey] || it.category || '',
-                        it.nationality || 'ខ្មែរ',
-                        it.summary || '',
-                        it.score !== '' && it.score !== null ? Number(it.score) : '',
-                        it.feedback || ''
-                    ]);
+                    rows.push([idx + 1, it.readDate || '', activeProfileUser.nameKh, activeProfileUser.studentId, activeProfileUser.grade, it.title || '', it.author || '', it.publisher || 'គ្មាន', it.publishYear || '', CATEGORY_LABELS_KM[catKey] || it.category || '', it.nationality || 'ខ្មែរ', it.summary || '', it.score !== '' && it.score !== null ? Number(it.score) : '', it.feedback || '']);
                 });
             }
-
             const ws = XLSX.utils.aoa_to_sheet(rows);
-            ws['!cols'] = [
-                { wch: 6 }, { wch: 15 }, { wch: 22 }, { wch: 12 }, { wch: 8 },
-                { wch: 28 }, { wch: 20 }, { wch: 18 }, { wch: 12 },
-                { wch: 24 }, { wch: 12 }, { wch: 45 }, { wch: 10 }, { wch: 30 }
-            ];
-
             const wb = XLSX.utils.book_new();
-            const safeSheetName = String(activeProfileUser.grade || 'Student').replace(/[\\/?*[\]:]/g, '_').slice(0, 31);
-            XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
-
-            const cleanName = String(activeProfileUser.nameKh || 'Student').replace(/\s+/g, '_');
-            const fileName = `Reading_Student_${activeProfileUser.grade}_${activeProfileUser.studentId}_${cleanName}.xlsx`;
-            XLSX.writeFile(wb, fileName);
+            XLSX.utils.book_append_sheet(wb, ws, String(activeProfileUser.grade || 'Student').replace(/[\\/?*[\]:]/g, '_').slice(0, 31));
+            XLSX.writeFile(wb, `Reading_Student_${activeProfileUser.grade}_${activeProfileUser.studentId}.xlsx`);
             showToast(`បានទាញយកឯកសារ Excel របស់សិស្ស ${activeProfileUser.nameKh} ជោគជ័យ!`, 'success');
         }
 
-        // ==================== 2. EXPORT EXCEL FOR ALL STUDENTS BY CLASS (TEACHER) (.xlsx) ====================
         async function exportClassExcelForTeacher() {
-            if (!isTeacherAccount()) return;
-            if (typeof XLSX === 'undefined') {
-                showToast('កំពុងផ្ទុក សូមព្យាយាមម្តងទៀត!', 'error');
-                return;
-            }
-
-            const selectedClassFilter = document.getElementById('teacherExportClassSelect')
-                ? document.getElementById('teacherExportClassSelect').value
-                : 'ALL';
-
+            if (!isTeacherAccount() || typeof XLSX === 'undefined') return;
+            const selectedClassFilter = document.getElementById('teacherExportClassSelect')?.value || 'ALL';
             showToast('កំពុងប្រមូលទិន្នន័យសិស្សទាំងអស់ក្នុងថ្នាក់...', 'info');
 
             let studentsToExport = [...teacherStudentsList];
-
-            // ព្យាយាមទាញទិន្នន័យថ្មីបំផុតពី Google Sheet ជាមុនសិន
             try {
                 const allowedClasses = getTeacherAllowedClassesList();
                 const targetClasses = selectedClassFilter === 'ALL' ? allowedClasses : [selectedClassFilter];
-
-                const data = await postToGAS({
-                    action: 'exportClassReadingData',
-                    actorRole: 'teacher',
-                    actorAssignedClasses: allowedClasses,
-                    targetClasses: targetClasses,
-                    school: loggedInAccount.school
-                });
-
-                if (data && data.status === 'success' && Array.isArray(data.students)) {
-                    studentsToExport = data.students;
-                }
-            } catch (e) {
-                console.warn('Fallback to cached teacherStudentsList for Excel export:', e);
-            }
+                const data = await postToGAS({ action: 'exportClassReadingData', actorRole: 'teacher', actorAssignedClasses: allowedClasses, targetClasses: targetClasses });
+                if (data && data.status === 'success' && Array.isArray(data.students)) studentsToExport = data.students;
+            } catch (e) {}
 
             if (selectedClassFilter !== 'ALL') {
-                studentsToExport = studentsToExport.filter(st =>
-                    String(st.grade || '').trim().toUpperCase() === selectedClassFilter.toUpperCase()
-                );
+                studentsToExport = studentsToExport.filter(st => String(st.grade || '').trim().toUpperCase() === selectedClassFilter.toUpperCase());
             }
+            if (studentsToExport.length === 0) { showToast('មិនមានទិន្នន័យសិស្សក្នុងថ្នាក់នេះទេ!', 'warning'); return; }
 
-            if (studentsToExport.length === 0) {
-                showToast('មិនមានទិន្នន័យសិស្សក្នុងថ្នាក់ដែលបានជ្រើសរើសទេ!', 'warning');
-                return;
-            }
-
-            // បំបែកសិស្សតាមថ្នាក់នីមួយៗ (1 Sheet = 1 ថ្នាក់)
             const groupedByGrade = {};
             studentsToExport.forEach(st => {
                 const g = String(st.grade || 'Unknown').trim().toUpperCase();
@@ -1721,84 +1576,33 @@
 
             const wb = XLSX.utils.book_new();
             const gradeKeys = Object.keys(groupedByGrade).sort();
-
             gradeKeys.forEach(gradeKey => {
                 const classStudents = groupedByGrade[gradeKey];
                 const sheetRows = [
-                    [`តារាងបូកសរុបកំណត់ត្រាអំណានសិស្សទាំងអស់ - ថ្នាក់ ${gradeKey} (${loggedInAccount.school || ''})`],
-                    [`គ្រូវាយតម្លៃ៖ ${loggedInAccount.nameKh}`, `ឆ្នាំសិក្សា៖ ${loggedInAccount.academicYear || '2025-2026'}`, `ចំនួនសិស្សសរុប៖ ${classStudents.length} នាក់`],
+                    [`តារាងបូកសរុបកំណត់ត្រាអំណានសិស្សទាំងអស់ - ថ្នាក់ ${gradeKey}`],
+                    [`គ្រូវាយតម្លៃ៖ ${loggedInAccount.nameKh}`, `ចំនួនសិស្សសរុប៖ ${classStudents.length} នាក់`],
                     [],
-                    [
-                        'ល.រ', 'អត្តលេខ (StudentID)', 'ឈ្មោះសិស្ស', 'ភេទ', 'ថ្នាក់',
-                        'សៀវភៅអានសរុប', 'ពិន្ទុមធ្យម', 'កាលបរិច្ឆេទអាន', 'ចំណងជើងសៀវភៅ',
-                        'អ្នកនិពន្ធ', 'អ្នកបោះពុម្ព', 'ឆ្នាំបោះពុម្ព', 'ប្រភេទសៀវភៅ',
-                        'សញ្ជាតិ', 'សង្ខេបខ្លឹមសារ', 'ពិន្ទុ', 'មតិកែលម្អរបស់គ្រូ'
-                    ]
+                    ['ល.រ', 'អត្តលេខ', 'ឈ្មោះសិស្ស', 'ភេទ', 'ថ្នាក់', 'សៀវភៅអានសរុប', 'ពិន្ទុមធ្យម', 'កាលបរិច្ឆេទអាន', 'ចំណងជើងសៀវភៅ', 'អ្នកនិពន្ធ', 'អ្នកបោះពុម្ព', 'ឆ្នាំបោះពុម្ព', 'ប្រភេទសៀវភៅ', 'សញ្ជាតិ', 'សង្ខេបខ្លឹមសារ', 'ពិន្ទុ', 'មតិកែលម្អរបស់គ្រូ']
                 ];
-
                 let rowCounter = 1;
                 classStudents.forEach(st => {
                     const stItems = Array.isArray(st.items) ? st.items : [];
-                    const scoredItems = stItems.filter(it => it.score !== '' && it.score !== null && !isNaN(Number(it.score)));
-                    const avgScore = scoredItems.length > 0
-                        ? Number((scoredItems.reduce((s, it) => s + Number(it.score), 0) / scoredItems.length).toFixed(2))
-                        : '';
-
+                    const scored = stItems.filter(it => it.score !== '' && it.score !== null && !isNaN(Number(it.score)));
+                    const avg = scored.length > 0 ? Number((scored.reduce((s, it) => s + Number(it.score), 0) / scored.length).toFixed(2)) : '';
                     if (stItems.length === 0) {
-                        sheetRows.push([
-                            rowCounter++,
-                            st.studentId || '',
-                            st.nameKh || '',
-                            st.gender || '',
-                            gradeKey,
-                            0,
-                            '',
-                            '-',
-                            'មិនទាន់មានកំណត់ត្រាអំណាន',
-                            '', '', '', '', '', '', '', ''
-                        ]);
+                        sheetRows.push([rowCounter++, st.studentId, st.nameKh, st.gender, gradeKey, 0, '', '-', 'មិនទាន់មានកំណត់ត្រាអំណាន', '', '', '', '', '', '', '', '']);
                     } else {
-                        stItems.forEach((it, bookIdx) => {
+                        stItems.forEach((it, idx) => {
                             const catKey = (it.category || 'others').trim().toLowerCase();
-                            sheetRows.push([
-                                rowCounter++,
-                                st.studentId || '',
-                                st.nameKh || '',
-                                st.gender || '',
-                                gradeKey,
-                                bookIdx === 0 ? stItems.length : '',
-                                bookIdx === 0 ? avgScore : '',
-                                it.readDate || '',
-                                it.title || '',
-                                it.author || '',
-                                it.publisher || 'គ្មាន',
-                                it.publishYear || '',
-                                CATEGORY_LABELS_KM[catKey] || it.category || '',
-                                it.nationality || 'ខ្មែរ',
-                                it.summary || '',
-                                it.score !== '' && it.score !== null ? Number(it.score) : '',
-                                it.feedback || ''
-                            ]);
+                            sheetRows.push([rowCounter++, st.studentId, st.nameKh, st.gender, gradeKey, idx === 0 ? stItems.length : '', idx === 0 ? avg : '', it.readDate || '', it.title || '', it.author || '', it.publisher || 'គ្មាន', it.publishYear || '', CATEGORY_LABELS_KM[catKey] || it.category || '', it.nationality || 'ខ្មែរ', it.summary || '', it.score !== '' && it.score !== null ? Number(it.score) : '', it.feedback || '']);
                         });
                     }
                 });
-
-                const ws = XLSX.utils.aoa_to_sheet(sheetRows);
-                ws['!cols'] = [
-                    { wch: 6 }, { wch: 16 }, { wch: 22 }, { wch: 8 }, { wch: 8 },
-                    { wch: 14 }, { wch: 12 }, { wch: 14 }, { wch: 28 },
-                    { wch: 20 }, { wch: 16 }, { wch: 12 }, { wch: 24 },
-                    { wch: 12 }, { wch: 42 }, { wch: 10 }, { wch: 28 }
-                ];
-
-                const safeSheetName = `ថ្នាក់_${gradeKey}`.replace(/[\\/?*[\]:]/g, '_').slice(0, 31);
-                XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
+                XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheetRows), `ថ្នាក់_${gradeKey}`.slice(0, 31));
             });
 
-            const fileSuffix = selectedClassFilter === 'ALL' ? gradeKeys.join('_') : selectedClassFilter;
-            const dateStamp = new Date().toISOString().split('T')[0];
-            XLSX.writeFile(wb, `Reading_Class_${fileSuffix}_${dateStamp}.xlsx`);
-            showToast(`បានទាញយកឯកសារ Excel សម្រាប់ថ្នាក់ ${fileSuffix} ជោគជ័យ!`, 'success');
+            XLSX.writeFile(wb, `Reading_Class_${selectedClassFilter}.xlsx`);
+            showToast(`បានទាញយកឯកសារ Excel ជោគជ័យ!`, 'success');
         }
 
         async function syncWithGoogleCloud(manual = false) {
@@ -1816,23 +1620,20 @@
                 });
 
                 if (data.status === 'success') {
-                    if (Array.isArray(data.items)) {
-                        activeProfileUser.items = data.items;
-                    }
+                    if (Array.isArray(data.items)) activeProfileUser.items = data.items;
                     if (isTeacherAccount() && Array.isArray(data.allStudents)) {
                         teacherStudentsList = data.allStudents.filter(st => isStudentInTeacherAssignedClasses(st.grade));
                         teacherStudentsList.forEach(st => upsertLocalUser(st));
-                        renderTeacherStudentDropdown(teacherStudentsList);
+                        populateTeacherClassDropdowns();
+                        filterTeacherStudents();
 
                         const updatedTarget = teacherStudentsList.find(s => String(s.studentId) === String(activeProfileUser.studentId));
-                        if (updatedTarget) {
-                            activeProfileUser = updatedTarget;
-                        }
+                        if (updatedTarget) activeProfileUser = updatedTarget;
                     }
                     upsertLocalUser(activeProfileUser);
                     populateDashboardData();
                     renderPortfolioTable();
-                    if (manual) showToast(`ធ្វើបច្ចុប្បន្នភាពទិន្នន័យថ្នាក់ ${activeProfileUser.grade} ជោគជ័យ!`, 'success');
+                    if (manual) showToast(`ធ្វើបច្ចុប្បន្នភាពទិន្នន័យជោគជ័យ!`, 'success');
                 }
             } catch (e) {
                 if (manual) showToast('មានបញ្ហាការតភ្ជាប់!', 'error');
@@ -1844,8 +1645,7 @@
         function upsertLocalUser(userObj) {
             const users = getUsers();
             const idx = users.findIndex(u => String(u.studentId) === String(userObj.studentId) && u.role === userObj.role);
-            if (idx >= 0) users[idx] = userObj;
-            else users.push(userObj);
+            if (idx >= 0) users[idx] = userObj; else users.push(userObj);
             saveUsers(users);
         }
 
@@ -1878,12 +1678,7 @@
 
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
-            const colors = {
-                success: 'bg-emerald-700 text-white border-emerald-500',
-                error: 'bg-rose-600 text-white border-rose-400',
-                warning: 'bg-amber-600 text-white border-amber-400',
-                info: 'bg-slate-800 text-white border-slate-600'
-            };
+            const colors = { success: 'bg-emerald-700 text-white border-emerald-500', error: 'bg-rose-600 text-white border-rose-400', warning: 'bg-amber-600 text-white border-amber-400', info: 'bg-slate-800 text-white border-slate-600' };
             const toast = document.createElement('div');
             toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium ${colors[type] || colors.info}`;
             toast.innerHTML = `<span class="flex-1">${escapeHtml(message)}</span>`;
