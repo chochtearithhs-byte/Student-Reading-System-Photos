@@ -75,6 +75,17 @@
             color: #000000;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
         }
+        .lib-pill-active {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+            border-color: #1d4ed8 !important;
+        }
+        .side-btn-active {
+            background-color: #1d4ed8 !important;
+            color: #ffffff !important;
+            border-color: #1d4ed8 !important;
+            box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-blue-600 selection:text-white">
@@ -120,7 +131,7 @@
                 <button type="button" id="roleTabTeacher" onclick="selectLoginRole('teacher')"
                     class="py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition">
                     <i data-lucide="user-check" class="w-4 h-4"></i>
-                    <span>គ្រូវាយតម្លៃ</span>
+                    <span>គ្រូ / Admin</span>
                 </button>
             </div>
 
@@ -230,13 +241,17 @@
 
         <div class="flex flex-1 relative">
             <aside id="sidebar" class="w-64 bg-white border-r border-slate-200 flex-shrink-0 fixed lg:static inset-y-0 left-0 z-30 transform -translate-x-full lg:translate-x-0 transition-transform duration-200 pt-16 lg:pt-0 flex flex-col justify-between">
-                <div class="p-4 space-y-1.5">
-                    <p class="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-400">ម៉ឺនុយគ្រប់គ្រងអំណាន</p>
-                    <button onclick="switchMainSection('portfolio')" id="sideBtnPortfolio" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-50 text-[#1B4D3E] border border-emerald-200/70 transition">
+                <div class="p-4 space-y-2">
+                    <p class="px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">ម៉ឺនុយគ្រប់គ្រង</p>
+                    <button onclick="switchMainSection('library')" id="sideBtnLibrary" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold border border-slate-200 text-slate-800 hover:bg-slate-50 transition">
+                        <i data-lucide="library" class="w-4 h-4"></i>
+                        <span>បណ្ណាល័យស្រាវជ្រាវ</span>
+                    </button>
+                    <button onclick="switchMainSection('portfolio')" id="sideBtnPortfolio" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold border border-slate-200 text-slate-800 hover:bg-slate-50 transition">
                         <i data-lucide="book-open" class="w-4 h-4"></i>
                         <span>កំណត់ត្រាអំណានសិស្ស</span>
                     </button>
-                    <button onclick="switchMainSection('statistics')" id="sideBtnStatistics" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition">
+                    <button onclick="switchMainSection('statistics')" id="sideBtnStatistics" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-bold border border-slate-200 text-slate-800 hover:bg-slate-50 transition">
                         <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                         <span>ស្ថិតិអំណាន និងពិន្ទុ</span>
                     </button>
@@ -250,7 +265,7 @@
                         </span>
                         <span id="sidebarClassBadge" class="px-2 py-0.5 rounded-full text-[11px] bg-emerald-600 text-white font-bold">7A</span>
                     </div>
-                    <p class="text-slate-500 leading-relaxed">ទិន្នន័យសៀវភៅត្រូវបានបញ្ជូនទៅកាន់ថ្នាក់នីមួយៗ។</p>
+                    <p class="text-slate-500 leading-relaxed">ទិន្នន័យត្រូវបានរក្សាទុកក្នុង Google Sheet & Drive ។</p>
                 </div>
             </aside>
 
@@ -258,7 +273,7 @@
 
             <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6 overflow-x-hidden">
 
-                <!-- ==================== TEACHER SEARCH BY CLASS, STUDENT ID & NAME ==================== -->
+                <!-- ==================== TEACHER / ADMIN CONTROL BAR ==================== -->
                 <div id="teacherControlBar" class="hidden bg-[#CBD5E1] border border-slate-300/80 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
@@ -267,7 +282,7 @@
                             </div>
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
-                                    <span class="font-bold text-[#000000] text-sm sm:text-base">មុខងារគ្រូវាយតម្លៃអំណាន (Evaluator Mode)</span>
+                                    <span id="evaluatorModeTitle" class="font-bold text-[#000000] text-sm sm:text-base">មុខងារគ្រូវាយតម្លៃអំណាន (Evaluator Mode)</span>
                                     <span id="teacherAssignedClassesBadge" class="px-2.5 py-0.5 rounded-full bg-slate-400/35 border border-slate-400/50 text-[#000000] text-xs font-bold">ថ្នាក់ទទួលបន្ទុក៖ 7A</span>
                                 </div>
                                 <p class="text-xs text-[#000000] mt-0.5">ជ្រើសរើសថ្នាក់ ស្វែងរកសិស្សតាម <strong>ឈ្មោះ ឬ StudentID</strong> ដើម្បីដាក់ពិន្ទុ ឬទាញយក Excel ។</p>
@@ -278,16 +293,15 @@
                             <select id="teacherExportClassSelect" class="px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-bold text-[#000000] focus:outline-none">
                                 <option value="ALL">គ្រប់ថ្នាក់ទទួលបន្ទុក</option>
                             </select>
-                                <button type="button" onclick="exportClassExcelForTeacher()"
-                                    class="px-3.5 py-2 rounded-lg bg-[#CBD5E1] hover:bg-slate-300 text-[#000000] text-xs font-bold shadow-xs flex items-center gap-1.5 transition whitespace-nowrap">
-                                    <i data-lucide="file-spreadsheet" class="w-4 h-4 text-[#000000]"></i>
-                                    <span>ទាញយក Excel សិស្សទាំងអស់ក្នុងថ្នាក់</span>
-                                </button>
+                            <button type="button" onclick="exportClassExcelForTeacher()"
+                                class="px-3.5 py-2 rounded-lg bg-[#CBD5E1] hover:bg-slate-300 text-[#000000] text-xs font-bold shadow-xs flex items-center gap-1.5 transition whitespace-nowrap">
+                                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-[#000000]"></i>
+                                <span>ទាញយក Excel សិស្សទាំងអស់ក្នុងថ្នាក់</span>
+                            </button>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-slate-400/40">
-                        <!-- ជ្រើសរើសថ្នាក់ -->
+                    <div id="teacherStudentFilterRow" class="grid grid-cols-1 md:grid-cols-12 gap-3 pt-2 border-t border-slate-400/40">
                         <div class="md:col-span-3 flex items-center gap-2">
                             <label class="text-xs font-bold text-[#000000] whitespace-nowrap">ថ្នាក់៖</label>
                             <select id="teacherFilterClassSelect" onchange="filterTeacherStudents()"
@@ -295,8 +309,6 @@
                                 <option value="ALL">គ្រប់ថ្នាក់</option>
                             </select>
                         </div>
-
-                        <!-- ស្វែងរកតាម StudentID ឬ ឈ្មោះ -->
                         <div class="md:col-span-4 flex gap-2">
                             <div class="relative flex-1">
                                 <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -310,8 +322,6 @@
                                 ស្វែងរក
                             </button>
                         </div>
-
-                        <!-- បញ្ជីសិស្សក្នុងថ្នាក់ -->
                         <div class="md:col-span-5 flex items-center gap-2">
                             <label class="text-xs font-bold text-[#000000] whitespace-nowrap">សិស្ស៖</label>
                             <select id="teacherStudentSelect" onchange="handleTeacherTargetChange(this.value)"
@@ -321,10 +331,69 @@
                     </div>
                 </div>
 
+                <!-- ==================== SECTION 0: RESEARCH LIBRARY (តាមរូបគំរូ) ==================== -->
+                <div id="sectionLibrary" class="space-y-5">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 sm:p-6 space-y-5">
+                        <!-- Header Row -->
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h2 class="text-2xl font-bold text-[#000000]">បណ្ណាល័យស្រាវជ្រាវ</h2>
+                                <p class="text-xs sm:text-sm text-slate-500 mt-1">សៀវភៅពុម្ព សៀវភៅកិច្ចការ សៀវភៅលំហាត់ស្រាវជ្រាវ សៀវភៅពិសោធន៍ វីដេអូ និងឯកសារផ្សេងៗ</p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button type="button" id="libManageCategoryBtn" onclick="openCategoryModal('library')" class="hidden px-4 py-2 rounded-xl bg-[#CBD5E1] hover:bg-slate-300 text-[#000000] text-xs sm:text-sm font-bold shadow-xs items-center gap-1.5 transition">
+                                    <i data-lucide="folder-plus" class="w-4 h-4"></i>
+                                    <span>+ បន្ថែមប្រភេទសៀវភៅ</span>
+                                </button>
+                                <button type="button" id="libAddResourceBtn" onclick="openLibraryModal()" class="hidden px-4 py-2 rounded-xl bg-[#CBD5E1] hover:bg-slate-300 text-[#000000] text-xs sm:text-sm font-bold shadow-xs items-center gap-1.5 transition">
+                                    <i data-lucide="plus" class="w-4 h-4"></i>
+                                    <span>+ បញ្ចូលសៀវភៅ / វីដេអូ</span>
+                                </button>
+                                <button type="button" onclick="syncWithGoogleCloud(true)" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-[#000000] text-xs sm:text-sm font-bold border border-slate-200 transition">
+                                    ធ្វើបច្ចុប្បន្នភាព
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Filter Box -->
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-2xl">
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs sm:text-sm font-bold text-[#000000] whitespace-nowrap">កម្រិតថ្នាក់៖</label>
+                                <select id="libGradeFilter" onchange="renderLibraryGrid()" class="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm font-semibold text-[#000000] focus:outline-none">
+                                    <option value="ALL">គ្រប់កម្រិតថ្នាក់</option>
+                                    <option value="ថ្នាក់ ទូទៅ">ថ្នាក់ ទូទៅ</option>
+                                    <option value="ថ្នាក់ទី 7">ថ្នាក់ទី 7</option>
+                                    <option value="ថ្នាក់ទី 8">ថ្នាក់ទី 8</option>
+                                    <option value="ថ្នាក់ទី 9">ថ្នាក់ទី 9</option>
+                                    <option value="ថ្នាក់ទី 10">ថ្នាក់ទី 10</option>
+                                    <option value="ថ្នាក់ទី 11">ថ្នាក់ទី 11</option>
+                                    <option value="ថ្នាក់ទី 12">ថ្នាក់ទី 12</option>
+                                </select>
+                            </div>
+                            <div class="flex-1 flex items-center gap-2">
+                                <label class="text-xs sm:text-sm font-bold text-[#000000] whitespace-nowrap">ស្វែងរក៖</label>
+                                <input type="text" id="libSearchInput" oninput="renderLibraryGrid()" placeholder="វាយឈ្មោះសៀវភៅ ឬវីដេអូ..."
+                                    class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs sm:text-sm text-[#000000] focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            </div>
+                        </div>
+
+                        <!-- Category Pills -->
+                        <div id="libCategoryPills" class="flex flex-wrap items-center gap-2"></div>
+
+                        <!-- Library Grid Cards -->
+                        <div id="libraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 pt-2"></div>
+
+                        <div id="libraryEmptyState" class="hidden py-14 text-center">
+                            <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+                                <i data-lucide="library" class="w-8 h-8"></i>
+                            </div>
+                            <p class="font-bold text-slate-700">មិនទាន់មានឯកសារក្នុងប្រភេទនេះនៅឡើយទេ</p>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- ==================== SECTION A: STUDENT PROFILE & READING LOGS ==================== -->
-                <div id="sectionPortfolio" class="space-y-6">
-                    <!-- កែតម្រូវពណ៌ផ្ទៃខាងក្រោយឱ្យដូចរូបភាពគំរូ (#CBD5E1 / bg-[#CBD5E1]) និងអក្សរពណ៌ខ្មៅ -->
+                <div id="sectionPortfolio" class="hidden space-y-6">
                     <div class="rounded-2xl bg-[#CBD5E1] text-slate-950 p-6 sm:p-8 shadow-sm border border-slate-300/80 relative overflow-hidden">
                         <div class="flex flex-col md:flex-row items-center md:items-start gap-6 relative z-10">
                             <div class="relative flex flex-col items-center">
@@ -380,11 +449,14 @@
                             </div>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+                            <button type="button" id="readingManageCatBtn" onclick="openCategoryModal('reading')" class="hidden px-4 py-2.5 rounded-xl bg-[#CBD5E1] hover:bg-slate-300 text-[#000000] text-xs sm:text-sm font-bold shadow-sm items-center justify-center gap-2 transition">
+                                <i data-lucide="folder-plus" class="w-4 h-4 text-[#000000]"></i>
+                                <span>+ ប្រភេទសៀវភៅថ្មី</span>
+                            </button>
                             <button type="button" onclick="exportSingleStudentExcel()" class="px-4 py-2.5 rounded-xl bg-[#CBD5E1] hover:bg-slate-300 text-[#000000] text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition">
                                 <i data-lucide="file-spreadsheet" class="w-4 h-4 text-[#000000]"></i>
                                 <span>ទាញយក Excel សិស្សនេះ</span>
                             </button>
-
                             <button id="bannerAddItemBtn" onclick="openItemModal()" class="px-4 py-2.5 rounded-xl bg-[#CBD5E1] hover:bg-slate-300 text-[#000000] text-xs sm:text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition">
                                 <i data-lucide="plus-circle" class="w-4 h-4 text-[#000000]"></i>
                                 <span>កត់ត្រាសៀវភៅអានថ្មី</span>
@@ -392,37 +464,9 @@
                         </div>
                     </div>
 
+                    <!-- Dynamic Portfolio Category Tabs -->
                     <div class="bg-white p-2 rounded-2xl shadow-sm border border-slate-200/80 overflow-x-auto">
-                        <div class="flex items-center gap-1.5 min-w-max">
-                            <button onclick="switchPortfolioTab('all')" id="tabBtn_all" class="tab-pill tab-pill-active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
-                                <span>សៀវភៅទាំងអស់</span>
-                                <span id="countBadge_all" class="px-2 py-0.2 rounded-full bg-white/20 text-xs">0</span>
-                            </button>
-
-                            <button onclick="switchPortfolioTab('educational')" id="tabBtn_educational" class="tab-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2">
-                                <span>សៀវភៅបែបអប់រំបណ្ដុះគំនិត</span>
-                                <span id="countBadge_educational" class="px-2 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[11px]">0</span>
-                            </button>
-
-                            <button onclick="switchPortfolioTab('literature')" id="tabBtn_literature" class="tab-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2">
-                                <span>សៀវភៅអក្សរសិល្ប៍</span>
-                                <span id="countBadge_literature" class="px-2 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[11px]">0</span>
-                            </button>
-
-                            <button onclick="switchPortfolioTab('history')" id="tabBtn_history" class="tab-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2">
-                                <span>សៀវភៅប្រវត្តិសាស្ត្រ</span>
-                                <span id="countBadge_history" class="px-2 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[11px]">0</span>
-                            </button>
-
-                            <button onclick="switchPortfolioTab('others')" id="tabBtn_others" class="tab-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2">
-                                <span>សៀវភៅផ្សេងៗ</span>
-                                <span id="countBadge_others" class="px-2 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[11px]">0</span>
-                            </button>
-
-                            <button onclick="switchPortfolioTab('personal')" id="tabBtn_personal" class="tab-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 flex items-center gap-2">
-                                <span>ព័ត៌មានលម្អិត</span>
-                            </button>
-                        </div>
+                        <div id="portfolioTabsContainer" class="flex items-center gap-1.5 min-w-max"></div>
                     </div>
 
                     <div id="tabPanel_items" class="space-y-4">
@@ -442,12 +486,10 @@
                                         <input type="text" id="tableSearchInput" oninput="renderPortfolioTable()" placeholder="ស្វែងរកចំណងជើង ឬអ្នកនិពន្ធ..."
                                                class="pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:ring-2 focus:ring-[#1B4D3E] focus:outline-none">
                                     </div>
-
                                     <button type="button" onclick="exportSingleStudentExcel()" class="px-3.5 py-2 rounded-xl bg-[#CBD5E1] hover:bg-slate-300 text-[#000000] text-xs sm:text-sm font-bold shadow-sm flex items-center gap-1.5 transition">
                                         <i data-lucide="file-spreadsheet" class="w-4 h-4 text-[#000000]"></i>
                                         <span>Excel សិស្សម្នាក់នេះ</span>
                                     </button>
-
                                     <button onclick="openItemModal()" class="px-4 py-2 rounded-xl bg-[#CBD5E1] hover:bg-slate-300 text-[#000000] text-xs sm:text-sm font-bold shadow-sm flex items-center gap-1.5 transition">
                                         <i data-lucide="plus" class="w-4 h-4 text-[#000000]"></i>
                                         <span>បន្ថែមសៀវភៅ</span>
@@ -587,13 +629,131 @@
                     </div>
 
                     <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm">
-                        <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-4">សមាមាត្រសៀវភៅតាមប្រភេទទាំង ៤</h3>
+                        <h3 class="font-bold text-slate-800 text-sm sm:text-base mb-4">សមាមាត្រសៀវភៅតាមប្រភេទ</h3>
                         <div class="h-64 flex items-center justify-center">
                             <canvas id="categoryDoughnutChart"></canvas>
                         </div>
                     </div>
                 </div>
             </main>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ADD LIBRARY ITEM (ADMIN & TEACHER) ==================== -->
+    <div id="libraryModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <div class="bg-[#CBD5E1] text-[#000000] px-6 py-4 flex items-center justify-between">
+                <h3 class="font-bold text-base">បញ្ចូលសៀវភៅ / វីដេអូ ក្នុងបណ្ណាល័យស្រាវជ្រាវ</h3>
+                <button onclick="closeLibraryModal()" class="p-1 rounded-lg hover:bg-slate-300 text-[#000000] transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="libraryForm" onsubmit="handleSaveLibraryItem(event)" class="p-6 space-y-4 max-h-[85vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ចំណងជើងសៀវភៅ / វីដេអូ *</label>
+                    <input type="text" id="libTitleInput" required placeholder="ឧ. សៀវភៅជីវវិទ្យាថ្នាក់ទី12" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ប្រភេទឯកសារ *</label>
+                        <select id="libCategorySelect" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">កម្រិតថ្នាក់ *</label>
+                        <select id="libGradeSelect" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                            <option value="ថ្នាក់ ទូទៅ">ថ្នាក់ ទូទៅ</option>
+                            <option value="ថ្នាក់ទី 7">ថ្នាក់ទី 7</option>
+                            <option value="ថ្នាក់ទី 8">ថ្នាក់ទី 8</option>
+                            <option value="ថ្នាក់ទី 9">ថ្នាក់ទី 9</option>
+                            <option value="ថ្នាក់ទី 10">ថ្នាក់ទី 10</option>
+                            <option value="ថ្នាក់ទី 11">ថ្នាក់ទី 11</option>
+                            <option value="ថ្នាក់ទី 12">ថ្នាក់ទី 12</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">ប្រភពឯកសារ *</label>
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl mb-3">
+                        <button type="button" id="libSourceBtnLink" onclick="switchLibSourceType('link')" class="py-2 rounded-lg text-xs font-bold bg-[#1d4ed8] text-white">លីង Google Drive / YouTube</button>
+                        <button type="button" id="libSourceBtnUpload" onclick="switchLibSourceType('upload')" class="py-2 rounded-lg text-xs font-bold text-slate-600">File Upload</button>
+                    </div>
+                    <input type="hidden" id="libFileTypeInput" value="link">
+
+                    <div id="libLinkInputBox">
+                        <input type="url" id="libUrlInput" placeholder="https://drive.google.com/file/d/... ឬ YouTube Link" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                    </div>
+
+                    <div id="libUploadInputBox" class="hidden">
+                        <input type="file" id="libFileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,image/*" class="w-full px-3 py-2 bg-slate-50 border border-dashed border-slate-400 rounded-xl text-xs">
+                        <p class="text-[11px] text-slate-500 mt-1">ឯកសារនឹងត្រូវ Upload ចូល Google Drive ដោយស្វ័យប្រវត្តិ (ណែនាំទំហំតូចជាង 15MB)។</p>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">ការពិពណ៌នាខ្លី (មិនបង្ខំ)</label>
+                    <textarea id="libDescInput" rows="2" placeholder="ព័ត៌មានបន្ថែមអំពីសៀវភៅ..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm"></textarea>
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeLibraryModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold">បោះបង់</button>
+                    <button type="submit" id="libSaveBtn" class="px-5 py-2 rounded-xl bg-[#1d4ed8] hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow flex items-center gap-1.5">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        <span>បញ្ចូលឯកសារ</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: MANAGE CATEGORIES (ADMIN ONLY) ==================== -->
+    <div id="categoryModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="bg-[#CBD5E1] text-[#000000] px-6 py-4 flex items-center justify-between">
+                <h3 class="font-bold text-base">គ្រប់គ្រងប្រភេទសៀវភៅ (Admin)</h3>
+                <button onclick="closeCategoryModal()" class="p-1 rounded-lg hover:bg-slate-300 text-[#000000] transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <form onsubmit="handleAddCategory(event)" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">ប្រើសម្រាប់ផ្នែក៖</label>
+                        <select id="newCatTarget" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                            <option value="library">បណ្ណាល័យស្រាវជ្រាវ</option>
+                            <option value="reading">កំណត់ត្រាអំណានសិស្ស</option>
+                        </select>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="newCatNameInput" required placeholder="បញ្ចូលឈ្មោះប្រភេទសៀវភៅថ្មី..." class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm">
+                        <button type="submit" class="px-4 py-2 rounded-xl bg-[#1d4ed8] text-white text-xs font-bold whitespace-nowrap">+ បន្ថែម</button>
+                    </div>
+                </form>
+
+                <div class="border-t border-slate-200 pt-3">
+                    <p class="text-xs font-bold text-slate-600 mb-2">បញ្ជីប្រភេទសៀវភៅបច្ចុប្បន្ន៖</p>
+                    <div id="categoryManageList" class="max-h-56 overflow-y-auto space-y-1.5 pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: FULLSCREEN DOCUMENT VIEWER ==================== -->
+    <div id="docViewerModal" class="fixed inset-0 bg-black/85 z-[60] hidden flex flex-col">
+        <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between">
+            <h3 id="docViewerTitle" class="font-bold text-sm sm:text-base truncate pr-4">ឯកសារ</h3>
+            <div class="flex items-center gap-2">
+                <a id="docViewerExternalLink" href="#" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                    <span>បើកផ្ទាំងថ្មី</span>
+                </a>
+                <button onclick="closeDocViewer()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+        <div class="flex-1 bg-slate-800 p-2 sm:p-4">
+            <iframe id="docViewerIframe" src="" class="w-full h-full rounded-xl bg-white border-0" allow="autoplay; fullscreen"></iframe>
         </div>
     </div>
 
@@ -619,12 +779,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">ប្រភេទសៀវភៅ *</label>
-                        <select id="bookCategory" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
-                            <option value="educational">សៀវភៅបែបអប់រំបណ្ដុះគំនិត</option>
-                            <option value="literature">សៀវភៅអក្សរសិល្ប៍</option>
-                            <option value="history">សៀវភៅប្រវត្តិសាស្ត្រ</option>
-                            <option value="others">សៀវភៅផ្សេងៗ</option>
-                        </select>
+                        <select id="bookCategory" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">សញ្ជាតិ (អ្នកនិពន្ធ/សៀវភៅ)</label>
@@ -662,9 +817,7 @@
 
                 <div id="teacherEvaluationBox" class="p-4 rounded-xl bg-[#CBD5E1] border border-slate-300 space-y-3">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold text-[#000000]">
-                            ផ្នែកវាយតម្លៃរបស់គ្រូ (ពិន្ទុ និងមតិកែលម្អ)
-                        </span>
+                        <span class="text-xs font-bold text-[#000000]">ផ្នែកវាយតម្លៃរបស់គ្រូ (ពិន្ទុ និងមតិកែលម្អ)</span>
                         <span id="evalLockBadge" class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">
                             សិស្សមិនអាចកែប្រែផ្នែកនេះបានទេ
                         </span>
@@ -700,9 +853,9 @@
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
             <h3 class="font-bold text-base text-rose-600 flex items-center gap-2">
                 <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-                <span>បញ្ជាក់ការលុបកំណត់ត្រា</span>
+                <span>បញ្ជាក់ការលុប</span>
             </h3>
-            <p class="text-xs sm:text-sm text-slate-600">តើអ្នកពិតជាចង់លុបកំណត់ត្រាសៀវភៅនេះមែនទេ?</p>
+            <p id="confirmModalText" class="text-xs sm:text-sm text-slate-600">តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ?</p>
             <div class="flex justify-end gap-2">
                 <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-semibold">បោះបង់</button>
                 <button id="confirmYesBtn" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">យល់ព្រមលុប</button>
@@ -723,18 +876,18 @@
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
-            const btnLogin = document.getElementById('installAppBtnLogin');
-            const btnDash = document.getElementById('installAppBtnDash');
-            if (btnLogin) { btnLogin.classList.remove('hidden'); btnLogin.classList.add('flex'); }
-            if (btnDash) { btnDash.classList.remove('hidden'); btnDash.classList.add('flex'); }
+            ['installAppBtnLogin', 'installAppBtnDash'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
+            });
         });
 
         window.addEventListener('appinstalled', () => {
             deferredInstallPrompt = null;
-            const btnLogin = document.getElementById('installAppBtnLogin');
-            const btnDash = document.getElementById('installAppBtnDash');
-            if (btnLogin) btnLogin.classList.add('hidden');
-            if (btnDash) btnDash.classList.add('hidden');
+            ['installAppBtnLogin', 'installAppBtnDash'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('hidden');
+            });
             showToast('បានដំឡើងកម្មវិធីលើឧបករណ៍ជោគជ័យ!', 'success');
         });
 
@@ -749,22 +902,32 @@
         }
 
         // ==================== CORE APP CONFIGURATION ====================
-        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxUPxmBOkyiTz28h3aAFDgtsvGcbRsvESUT-sYBEEJlUruEZbhCO0UZq1Wim4ifRPF7/exec';
+        const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzQcWH3JpiomJKxsC_0DBcJskGRLuwA6itjkI6qYe5viOUwlndJHDQIbcYJh8spIMu0/exec';
         const STORAGE_KEY_USERS = 'moeys_reading_users_v2';
         const STORAGE_KEY_SESSION = 'moeys_reading_session_v2';
+        const STORAGE_KEY_CATS = 'moeys_reading_cats_v2';
+        const STORAGE_KEY_LIB = 'moeys_reading_lib_v2';
 
         let loggedInAccount = null;
         let activeProfileUser = null;
         let teacherStudentsList = [];
         let currentPortfolioTab = 'all';
+        let currentLibCategory = 'ALL';
         let categoryChartInstance = null;
 
-        const CATEGORY_LABELS_KM = {
-            educational: 'សៀវភៅបែបអប់រំបណ្ដុះគំនិត',
-            literature: 'សៀវភៅអក្សរសិល្ប៍',
-            history: 'សៀវភៅប្រវត្តិសាស្ត្រ',
-            others: 'សៀវភៅផ្សេងៗ'
-        };
+        let allCategories = [
+            { id: 'educational', name: 'សៀវភៅបែបអប់រំបណ្ដុះគំនិត', target: 'reading' },
+            { id: 'literature', name: 'សៀវភៅអក្សរសិល្ប៍', target: 'reading' },
+            { id: 'history', name: 'សៀវភៅប្រវត្តិសាស្ត្រ', target: 'reading' },
+            { id: 'others', name: 'សៀវភៅផ្សេងៗ', target: 'reading' },
+            { id: 'textbook', name: 'សៀវភៅពុម្ព', target: 'library' },
+            { id: 'workbook', name: 'សៀវភៅកិច្ចការ', target: 'library' },
+            { id: 'research', name: 'សៀវភៅលំហាត់ស្រាវជ្រាវ', target: 'library' },
+            { id: 'experiment', name: 'សៀវភៅពិសោធន៍', target: 'library' },
+            { id: 'video', name: 'វីដេអូ', target: 'library' },
+            { id: 'sangkum', name: 'សៀវភៅជំនាន់សង្គម', target: 'library' }
+        ];
+        let libraryItems = [];
 
         async function postToGAS(payload) {
             const response = await fetch(DEFAULT_GAS_URL, {
@@ -773,22 +936,25 @@
                 body: JSON.stringify(payload)
             });
             const text = await response.text();
-            try {
-                return JSON.parse(text);
-            } catch (e) {
-                throw new Error('ការឆ្លើយតបមិនត្រឹមត្រូវ');
-            }
+            try { return JSON.parse(text); } catch (e) { throw new Error('ការឆ្លើយតបមិនត្រឹមត្រូវ'); }
         }
 
-        function getUserRole() {
-            return (loggedInAccount && loggedInAccount.role) ? loggedInAccount.role.toLowerCase() : 'student';
-        }
-        function isTeacherAccount() {
-            return getUserRole() === 'teacher';
+        function getUserRole() { return (loggedInAccount && loggedInAccount.role) ? loggedInAccount.role.toLowerCase() : 'student'; }
+        function isAdminAccount() { return getUserRole() === 'admin'; }
+        function isTeacherAccount() { return getUserRole() === 'teacher'; }
+        function isStaffAccount() { return isAdminAccount() || isTeacherAccount(); }
+
+        function getReadingCategories() { return allCategories.filter(c => c.target === 'reading' || c.target === 'both'); }
+        function getLibraryCategories() { return allCategories.filter(c => c.target === 'library' || c.target === 'both'); }
+
+        function getCategoryNameById(id) {
+            const found = allCategories.find(c => c.id === id);
+            return found ? found.name : (id || 'ផ្សេងៗ');
         }
 
         function getTeacherAllowedClassesList() {
-            if (!isTeacherAccount()) return [];
+            if (!isStaffAccount()) return [];
+            if (isAdminAccount()) return ['ALL'];
             const rawAssigned = loggedInAccount.assignedClasses || loggedInAccount.grade || '';
             return Array.isArray(rawAssigned)
                 ? rawAssigned.map(c => String(c).trim().toUpperCase()).filter(Boolean)
@@ -796,6 +962,7 @@
         }
 
         function isStudentInTeacherAssignedClasses(studentGrade) {
+            if (isAdminAccount()) return true;
             if (!isTeacherAccount()) return false;
             const allowedList = getTeacherAllowedClassesList();
             if (allowedList.includes('ALL') || allowedList.length === 0) return true;
@@ -804,6 +971,11 @@
 
         window.onload = function () {
             lucide.createIcons();
+            const savedCats = localStorage.getItem(STORAGE_KEY_CATS);
+            if (savedCats) { try { allCategories = JSON.parse(savedCats); } catch (e) {} }
+            const savedLib = localStorage.getItem(STORAGE_KEY_LIB);
+            if (savedLib) { try { libraryItems = JSON.parse(savedLib); } catch (e) {} }
+
             const savedSession = localStorage.getItem(STORAGE_KEY_SESSION);
             if (savedSession) {
                 const parsed = JSON.parse(savedSession);
@@ -811,7 +983,7 @@
                 const found = users.find(u => u.nameKh === parsed.nameKh && u.role === parsed.role);
                 if (found) {
                     loggedInAccount = found;
-                    if (found.role === 'teacher') {
+                    if (isStaffAccount()) {
                         teacherStudentsList = users.filter(u => u.role === 'student' && isStudentInTeacherAssignedClasses(u.grade));
                         activeProfileUser = teacherStudentsList[0] || found;
                     } else {
@@ -828,11 +1000,799 @@
         function getUsers() { return JSON.parse(localStorage.getItem(STORAGE_KEY_USERS) || '[]'); }
         function saveUsers(users) { localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users)); }
 
-        function processImageFile(file, callback) {
-            if (!file || !file.type.startsWith('image/')) {
-                showToast('សូមជ្រើសរើសឯកសាររូបភាព (JPG/PNG)!', 'error');
+        // ==================== AUTH & LOGIN ====================
+        function selectLoginRole(role) {
+            document.getElementById('loginRoleInput').value = role;
+            const btnStudent = document.getElementById('roleTabStudent');
+            const btnTeacher = document.getElementById('roleTabTeacher');
+            const labelName = document.getElementById('labelAccountName');
+
+            if (role === 'teacher') {
+                btnTeacher.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-[#0068A3] text-white shadow flex items-center justify-center gap-1.5 transition';
+                btnStudent.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition';
+                labelName.textContent = 'ឈ្មោះគ្រូ / Admin ឬ អត្តលេខ *';
+            } else {
+                btnStudent.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-[#0068A3] text-white shadow flex items-center justify-center gap-1.5 transition';
+                btnTeacher.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition';
+                labelName.textContent = 'ឈ្មោះសិស្ស ឬ អត្តលេខ *';
+            }
+        }
+
+        async function handleAuthSubmit(e) {
+            e.preventDefault();
+            const role = document.getElementById('loginRoleInput').value;
+            const nameInput = document.getElementById('authStudentName').value.trim();
+            const schoolInput = document.getElementById('authSchoolName').value.trim();
+            const passInput = document.getElementById('authPasscode').value.trim();
+
+            showToast('កំពុងផ្ទៀងផ្ទាត់...', 'info');
+            try {
+                const data = await postToGAS({
+                    action: 'auth',
+                    role: role,
+                    student: { nameKh: nameInput, school: schoolInput, passcode: passInput }
+                });
+
+                if (data.status === 'success') {
+                    const serverRole = data.student.role || role;
+                    const userObj = { ...data.student, role: serverRole, items: data.items || [] };
+                    loggedInAccount = userObj;
+                    upsertLocalUser(userObj);
+
+                    if (Array.isArray(data.categories) && data.categories.length > 0) {
+                        allCategories = data.categories;
+                        localStorage.setItem(STORAGE_KEY_CATS, JSON.stringify(allCategories));
+                    }
+                    if (Array.isArray(data.libraryItems)) {
+                        libraryItems = data.libraryItems;
+                        localStorage.setItem(STORAGE_KEY_LIB, JSON.stringify(libraryItems));
+                    }
+
+                    if (serverRole === 'teacher' || serverRole === 'admin') {
+                        const allFromServer = data.allStudents || [];
+                        teacherStudentsList = allFromServer.filter(st => isStudentInTeacherAssignedClasses(st.grade));
+                        teacherStudentsList.forEach(st => upsertLocalUser(st));
+                        activeProfileUser = teacherStudentsList.length > 0
+                            ? { ...teacherStudentsList[0], items: teacherStudentsList[0].items || [] }
+                            : userObj;
+                    } else {
+                        activeProfileUser = userObj;
+                    }
+
+                    loginSuccess();
+                } else {
+                    showToast(data.message || 'ឈ្មោះគណនី ឬលេខកូដសម្ងាត់មិនត្រឹមត្រូវ!', 'error');
+                }
+            } catch (err) {
+                const users = getUsers();
+                const localMatch = users.find(u => (u.nameKh === nameInput || u.studentId === nameInput) && u.passcode === passInput);
+                if (localMatch) {
+                    loggedInAccount = localMatch;
+                    if (isStaffAccount()) {
+                        teacherStudentsList = users.filter(u => u.role === 'student' && isStudentInTeacherAssignedClasses(u.grade));
+                        activeProfileUser = teacherStudentsList[0] || localMatch;
+                    } else {
+                        activeProfileUser = localMatch;
+                    }
+                    loginSuccess();
+                    showToast('ចូលប្រើតាមទិន្នន័យក្នុងម៉ាស៊ីន (Offline Mode)', 'warning');
+                } else {
+                    showToast('ការតភ្ជាប់មានបញ្ហា ឬព័ត៌មានគណនីមិនត្រឹមត្រូវ!', 'error');
+                }
+            }
+        }
+
+        function loginSuccess() {
+            localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify({ nameKh: loggedInAccount.nameKh, role: loggedInAccount.role }));
+            showDashboard();
+            const roleLabel = isAdminAccount() ? 'Admin' : (isTeacherAccount() ? 'គ្រូវាយតម្លៃ' : 'សិស្ស');
+            showToast(`ស្វាគមន៍ ${loggedInAccount.nameKh} (${roleLabel})!`, 'success');
+        }
+
+        function logout() {
+            localStorage.removeItem(STORAGE_KEY_SESSION);
+            loggedInAccount = null; activeProfileUser = null; teacherStudentsList = [];
+            showAuthView();
+        }
+
+        function showAuthView() {
+            document.getElementById('authView').classList.remove('hidden');
+            document.getElementById('dashboardView').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function showDashboard() {
+            document.getElementById('authView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.remove('hidden');
+            applyRolePermissionsUI();
+            renderLibraryCategoryPills();
+            renderLibraryGrid();
+            renderPortfolioTabs();
+            populateDashboardData();
+            switchMainSection('library');
+            lucide.createIcons();
+        }
+
+        // ==================== ROLE PERMISSIONS ====================
+        function applyRolePermissionsUI() {
+            const isAdmin = isAdminAccount();
+            const isStaff = isStaffAccount();
+            document.getElementById('navRoleLabel').textContent = isAdmin ? 'Admin' : (isTeacherAccount() ? 'គ្រូវាយតម្លៃ' : 'សិស្ស');
+
+            const teacherBar = document.getElementById('teacherControlBar');
+            const badge = document.getElementById('rolePermissionBadge');
+            const desc = document.getElementById('rolePermissionDesc');
+            const statAllClassBtn = document.getElementById('statExportAllClassBtn');
+
+            const libAddBtn = document.getElementById('libAddResourceBtn');
+            const libCatBtn = document.getElementById('libManageCategoryBtn');
+            const readCatBtn = document.getElementById('readingManageCatBtn');
+
+            // បណ្ណាល័យស្រាវជ្រាវ៖ Admin & Teacher បញ្ចូលបាន, Admin បន្ថែមប្រភេទបាន
+            if (isStaff) {
+                libAddBtn.classList.remove('hidden'); libAddBtn.classList.add('flex');
+            } else {
+                libAddBtn.classList.add('hidden'); libAddBtn.classList.remove('flex');
+            }
+            if (isAdmin) {
+                libCatBtn.classList.remove('hidden'); libCatBtn.classList.add('flex');
+                readCatBtn.classList.remove('hidden'); readCatBtn.classList.add('flex');
+            } else {
+                libCatBtn.classList.add('hidden'); libCatBtn.classList.remove('flex');
+                readCatBtn.classList.add('hidden'); readCatBtn.classList.remove('flex');
+            }
+
+            if (isStaff) {
+                teacherBar.classList.remove('hidden');
+                if (statAllClassBtn) { statAllClassBtn.classList.remove('hidden'); statAllClassBtn.classList.add('flex'); }
+                document.getElementById('evaluatorModeTitle').textContent = isAdmin
+                    ? 'មុខងារអ្នកគ្រប់គ្រងប្រព័ន្ធ (Admin Mode)'
+                    : 'មុខងារគ្រូវាយតម្លៃអំណាន (Evaluator Mode)';
+
+                const allowedClasses = getTeacherAllowedClassesList();
+                const assignedText = isAdmin || allowedClasses.includes('ALL') ? 'គ្រប់ថ្នាក់ (All)' : (allowedClasses.join(', ') || loggedInAccount.grade || '7A');
+                document.getElementById('teacherAssignedClassesBadge').textContent = `ថ្នាក់ទទួលបន្ទុក៖ ${assignedText}`;
+
+                populateTeacherClassDropdowns();
+                filterTeacherStudents();
+
+                badge.textContent = isAdmin ? 'សិទ្ធិ Admin (គ្រប់គ្រងពេញលេញ)' : `សិទ្ធិគ្រូវាយតម្លៃ (${assignedText})`;
+                desc.textContent = isAdmin
+                    ? 'Admin អាចបញ្ចូល/លុបឯកសារបណ្ណាល័យ បន្ថែមប្រភេទសៀវភៅថ្មី និងវាយតម្លៃសិស្សគ្រប់ថ្នាក់។'
+                    : 'គ្រូអាចបញ្ចូលឯកសារបណ្ណាល័យ និងវាយតម្លៃសិស្សក្នុងថ្នាក់ទទួលបន្ទុក ប៉ុន្តែមិនអាចលុបឯកសារបណ្ណាល័យ ឬបន្ថែមប្រភេទសៀវភៅបានទេ។';
+            } else {
+                teacherBar.classList.add('hidden');
+                if (statAllClassBtn) { statAllClassBtn.classList.add('hidden'); statAllClassBtn.classList.remove('flex'); }
+                badge.textContent = 'សិទ្ធិសិស្ស (អានបណ្ណាល័យ & កត់ត្រាអំណាន)';
+                desc.textContent = 'សិស្សបានតែមើល/អានឯកសារក្នុងបណ្ណាល័យស្រាវជ្រាវ និងកត់ត្រាសៀវភៅអំណានរបស់ខ្លួនប៉ុណ្ណោះ។';
+            }
+        }
+
+        // ==================== RESEARCH LIBRARY LOGIC ====================
+        function renderLibraryCategoryPills() {
+            const container = document.getElementById('libCategoryPills');
+            if (!container) return;
+            const cats = getLibraryCategories();
+            let html = `<button type="button" onclick="selectLibraryCategory('ALL')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100 transition ${currentLibCategory === 'ALL' ? 'lib-pill-active' : ''}">ទាំងអស់</button>`;
+            cats.forEach(c => {
+                const active = currentLibCategory === c.id ? 'lib-pill-active' : '';
+                html += `<button type="button" onclick="selectLibraryCategory('${escapeHtml(c.id)}')" class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-blue-200 bg-blue-50 text-blue-800 hover:bg-blue-100 transition ${active}">${escapeHtml(c.name)}</button>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function selectLibraryCategory(catId) {
+            currentLibCategory = catId;
+            renderLibraryCategoryPills();
+            renderLibraryGrid();
+        }
+
+        function getEmbedPreviewUrl(item) {
+            const url = item.fileUrl || '';
+            // YouTube
+            const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+            // Google Drive
+            let fileId = item.driveFileId || '';
+            if (!fileId) {
+                const m1 = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                const m2 = url.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+                fileId = m1 ? m1[1] : (m2 ? m2[1] : '');
+            }
+            if (fileId) return `https://drive.google.com/file/d/${fileId}/preview`;
+            return url;
+        }
+
+        function renderLibraryGrid() {
+            const grid = document.getElementById('libraryGrid');
+            const emptyState = document.getElementById('libraryEmptyState');
+            if (!grid) return;
+
+            const gradeFilter = document.getElementById('libGradeFilter').value;
+            const query = (document.getElementById('libSearchInput').value || '').trim().toLowerCase();
+
+            const filtered = libraryItems.filter(it => {
+                const matchCat = currentLibCategory === 'ALL' || it.category === currentLibCategory;
+                const matchGrade = gradeFilter === 'ALL' || it.grade === gradeFilter;
+                const matchQuery = !query || (it.title || '').toLowerCase().includes(query) || (it.description || '').toLowerCase().includes(query);
+                return matchCat && matchGrade && matchQuery;
+            });
+
+            grid.innerHTML = '';
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
                 return;
             }
+            emptyState.classList.add('hidden');
+
+            const isAdmin = isAdminAccount();
+
+            filtered.forEach(item => {
+                const previewUrl = getEmbedPreviewUrl(item);
+                const catName = getCategoryNameById(item.category);
+                const card = document.createElement('div');
+                card.className = 'bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col';
+                card.innerHTML = `
+                    <div class="relative bg-slate-900 h-52 w-full">
+                        <iframe src="${escapeHtml(previewUrl)}" class="w-full h-full border-0" loading="lazy" allow="autoplay"></iframe>
+                        <button type="button" onclick="openDocViewer('${escapeHtml(item.title)}', '${escapeHtml(previewUrl)}', '${escapeHtml(item.fileUrl)}')"
+                            title="បើកមើលពេញអេក្រង់"
+                            class="absolute top-2.5 right-2.5 w-8 h-8 rounded-lg bg-slate-900/80 hover:bg-blue-600 text-white flex items-center justify-center shadow transition">
+                            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500 text-white text-[11px] font-bold">${escapeHtml(catName)}</span>
+                                <span class="text-xs font-bold text-blue-700">${escapeHtml(item.grade || 'ថ្នាក់ ទូទៅ')}</span>
+                            </div>
+                            <h3 class="font-bold text-[#000000] text-sm sm:text-base line-clamp-2">${escapeHtml(item.title)}</h3>
+                            ${item.description ? `<p class="text-xs text-slate-500 mt-1 line-clamp-2">${escapeHtml(item.description)}</p>` : ''}
+                        </div>
+                        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                            <button type="button" onclick="openDocViewer('${escapeHtml(item.title)}', '${escapeHtml(previewUrl)}', '${escapeHtml(item.fileUrl)}')"
+                                class="text-xs font-bold text-blue-700 hover:underline flex items-center gap-1">
+                                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                                <span>បើកអានពេញ</span>
+                            </button>
+                            ${isAdmin ? `
+                                <button type="button" onclick="confirmDeleteLibraryItem('${escapeHtml(item.id)}')"
+                                    class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 transition" title="លុបឯកសារ (Admin)">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            ` : `<span class="text-[11px] text-slate-400">មើល/អាន</span>`}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function openLibraryModal() {
+            if (!isStaffAccount()) return showToast('អ្នកមិនមានសិទ្ធិបញ្ចូលឯកសារទេ!', 'error');
+            document.getElementById('libraryForm').reset();
+            switchLibSourceType('link');
+            const sel = document.getElementById('libCategorySelect');
+            sel.innerHTML = getLibraryCategories().map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+            document.getElementById('libraryModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeLibraryModal() { document.getElementById('libraryModal').classList.add('hidden'); }
+
+        function switchLibSourceType(type) {
+            document.getElementById('libFileTypeInput').value = type;
+            const btnLink = document.getElementById('libSourceBtnLink');
+            const btnUp = document.getElementById('libSourceBtnUpload');
+            const boxLink = document.getElementById('libLinkInputBox');
+            const boxUp = document.getElementById('libUploadInputBox');
+            if (type === 'upload') {
+                btnUp.className = 'py-2 rounded-lg text-xs font-bold bg-[#1d4ed8] text-white';
+                btnLink.className = 'py-2 rounded-lg text-xs font-bold text-slate-600';
+                boxUp.classList.remove('hidden'); boxLink.classList.add('hidden');
+            } else {
+                btnLink.className = 'py-2 rounded-lg text-xs font-bold bg-[#1d4ed8] text-white';
+                btnUp.className = 'py-2 rounded-lg text-xs font-bold text-slate-600';
+                boxLink.classList.remove('hidden'); boxUp.classList.add('hidden');
+            }
+        }
+
+        async function handleSaveLibraryItem(e) {
+            e.preventDefault();
+            const title = document.getElementById('libTitleInput').value.trim();
+            const category = document.getElementById('libCategorySelect').value;
+            const grade = document.getElementById('libGradeSelect').value;
+            const description = document.getElementById('libDescInput').value.trim();
+            const fileType = document.getElementById('libFileTypeInput').value;
+
+            let payloadItem = { title, category, grade, description, fileType, fileUrl: '' };
+            const saveBtn = document.getElementById('libSaveBtn');
+
+            if (fileType === 'link') {
+                payloadItem.fileUrl = document.getElementById('libUrlInput').value.trim();
+                if (!payloadItem.fileUrl) return showToast('សូមបញ្ចូលលីង Google Drive ឬ YouTube!', 'warning');
+            } else {
+                const fileInput = document.getElementById('libFileInput');
+                if (!fileInput.files || !fileInput.files[0]) return showToast('សូមជ្រើសរើសឯកសារដើម្បី Upload!', 'warning');
+                const file = fileInput.files[0];
+                if (file.size > 18 * 1024 * 1024) return showToast('ឯកសារធំពេក! សូមប្រើលីង Google Drive ជំនួស។', 'warning');
+
+                saveBtn.disabled = true;
+                showToast('កំពុង Upload ឯកសារចូល Google Drive...', 'info');
+                const base64 = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.readAsDataURL(file);
+                });
+                payloadItem.fileName = file.name;
+                payloadItem.fileMimeType = file.type;
+                payloadItem.fileDataBase64 = base64;
+            }
+
+            try {
+                const data = await postToGAS({
+                    action: 'addLibraryItem',
+                    actorRole: getUserRole(),
+                    actorName: loggedInAccount.nameKh,
+                    item: payloadItem
+                });
+                if (data.status === 'success') {
+                    libraryItems = data.libraryItems || [];
+                    localStorage.setItem(STORAGE_KEY_LIB, JSON.stringify(libraryItems));
+                    renderLibraryGrid();
+                    closeLibraryModal();
+                    showToast('បានបញ្ចូលឯកសារចូលបណ្ណាល័យស្រាវជ្រាវជោគជ័យ!', 'success');
+                } else {
+                    showToast(data.message || 'បញ្ចូលឯកសារមិនបានសម្រេច!', 'error');
+                }
+            } catch (err) {
+                showToast('មានបញ្ហាក្នុងការបញ្ជូនទិន្នន័យ!', 'error');
+            } finally {
+                saveBtn.disabled = false;
+            }
+        }
+
+        function confirmDeleteLibraryItem(itemId) {
+            if (!isAdminAccount()) return showToast('មានតែ Admin ប៉ុណ្ណោះដែលអាចលុបឯកសារបាន!', 'error');
+            document.getElementById('confirmModalText').textContent = 'តើអ្នកពិតជាចង់លុបឯកសារនេះចេញពីបណ្ណាល័យស្រាវជ្រាវមែនទេ?';
+            document.getElementById('confirmModal').classList.remove('hidden');
+            document.getElementById('confirmYesBtn').onclick = async function () {
+                closeConfirmModal();
+                try {
+                    const data = await postToGAS({ action: 'deleteLibraryItem', actorRole: getUserRole(), itemId });
+                    if (data.status === 'success') {
+                        libraryItems = libraryItems.filter(i => i.id !== itemId);
+                        localStorage.setItem(STORAGE_KEY_LIB, JSON.stringify(libraryItems));
+                        renderLibraryGrid();
+                        showToast('បានលុបឯកសាររួចរាល់!', 'success');
+                    } else {
+                        showToast(data.message || 'មិនអាចលុបបានទេ!', 'error');
+                    }
+                } catch (e) {
+                    showToast('មានបញ្ហាការតភ្ជាប់!', 'error');
+                }
+            };
+        }
+
+        function openDocViewer(title, embedUrl, rawUrl) {
+            document.getElementById('docViewerTitle').textContent = title;
+            document.getElementById('docViewerIframe').src = embedUrl;
+            document.getElementById('docViewerExternalLink').href = rawUrl || embedUrl;
+            document.getElementById('docViewerModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeDocViewer() {
+            document.getElementById('docViewerIframe').src = '';
+            document.getElementById('docViewerModal').classList.add('hidden');
+        }
+
+        // ==================== CATEGORY MANAGEMENT (ADMIN ONLY) ====================
+        function openCategoryModal(defaultTarget = 'library') {
+            if (!isAdminAccount()) return showToast('មានតែ Admin ប៉ុណ្ណោះដែលអាចបន្ថែមប្រភេទសៀវភៅបាន!', 'error');
+            document.getElementById('newCatTarget').value = defaultTarget;
+            document.getElementById('newCatNameInput').value = '';
+            renderCategoryManageList();
+            document.getElementById('categoryModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeCategoryModal() { document.getElementById('categoryModal').classList.add('hidden'); }
+
+        function renderCategoryManageList() {
+            const container = document.getElementById('categoryManageList');
+            container.innerHTML = allCategories.map(c => `
+                <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                    <div>
+                        <span class="font-bold text-slate-800">${escapeHtml(c.name)}</span>
+                        <span class="ml-1.5 px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 text-[10px]">${c.target === 'reading' ? 'អំណានសិស្ស' : 'បណ្ណាល័យ'}</span>
+                    </div>
+                    <button type="button" onclick="handleDeleteCategory('${escapeHtml(c.id)}')" class="text-rose-600 hover:text-rose-800 p-1">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        async function handleAddCategory(e) {
+            e.preventDefault();
+            const name = document.getElementById('newCatNameInput').value.trim();
+            const target = document.getElementById('newCatTarget').value;
+            if (!name) return;
+
+            try {
+                const data = await postToGAS({ action: 'addCategory', actorRole: getUserRole(), name, target });
+                if (data.status === 'success') {
+                    allCategories = data.categories || allCategories;
+                    localStorage.setItem(STORAGE_KEY_CATS, JSON.stringify(allCategories));
+                    document.getElementById('newCatNameInput').value = '';
+                    renderCategoryManageList();
+                    renderLibraryCategoryPills();
+                    renderPortfolioTabs();
+                    showToast('បានបន្ថែមប្រភេទសៀវភៅថ្មីជោគជ័យ!', 'success');
+                } else {
+                    showToast(data.message || 'មានបញ្ហា!', 'error');
+                }
+            } catch (err) {
+                showToast('មានបញ្ហាការតភ្ជាប់!', 'error');
+            }
+        }
+
+        async function handleDeleteCategory(categoryId) {
+            if (!isAdminAccount()) return;
+            try {
+                const data = await postToGAS({ action: 'deleteCategory', actorRole: getUserRole(), categoryId });
+                if (data.status === 'success') {
+                    allCategories = data.categories || allCategories.filter(c => c.id !== categoryId);
+                    localStorage.setItem(STORAGE_KEY_CATS, JSON.stringify(allCategories));
+                    renderCategoryManageList();
+                    renderLibraryCategoryPills();
+                    renderPortfolioTabs();
+                    showToast('បានលុបប្រភេទសៀវភៅរួចរាល់!', 'success');
+                }
+            } catch (err) {
+                showToast('មានបញ្ហាការតភ្ជាប់!', 'error');
+            }
+        }
+
+        // ==================== PORTFOLIO TABS (DYNAMIC) ====================
+        function renderPortfolioTabs() {
+            const container = document.getElementById('portfolioTabsContainer');
+            if (!container) return;
+            const cats = getReadingCategories();
+            let html = `<button onclick="switchPortfolioTab('all')" id="tabBtn_all" class="tab-pill ${currentPortfolioTab === 'all' ? 'tab-pill-active' : 'text-slate-600 hover:bg-slate-100'} px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
+                <span>សៀវភៅទាំងអស់</span>
+                <span id="countBadge_all" class="px-2 py-0.2 rounded-full bg-white/40 text-xs">0</span>
+            </button>`;
+            cats.forEach(c => {
+                const active = currentPortfolioTab === c.id ? 'tab-pill-active' : 'text-slate-600 hover:bg-slate-100';
+                html += `<button onclick="switchPortfolioTab('${escapeHtml(c.id)}')" id="tabBtn_${escapeHtml(c.id)}" class="tab-pill ${active} px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
+                    <span>${escapeHtml(c.name)}</span>
+                    <span id="countBadge_${escapeHtml(c.id)}" class="px-2 py-0.2 rounded-full bg-slate-200 text-slate-700 text-[11px]">0</span>
+                </button>`;
+            });
+            html += `<button onclick="switchPortfolioTab('personal')" id="tabBtn_personal" class="tab-pill ${currentPortfolioTab === 'personal' ? 'tab-pill-active' : 'text-slate-600 hover:bg-slate-100'} px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2">
+                <span>ព័ត៌មានលម្អិត</span>
+            </button>`;
+            container.innerHTML = html;
+            updateTabCounts();
+        }
+
+        function updateTabCounts() {
+            const items = (activeProfileUser && activeProfileUser.items) ? activeProfileUser.items : [];
+            const allBadge = document.getElementById('countBadge_all');
+            if (allBadge) allBadge.textContent = items.length;
+            getReadingCategories().forEach(c => {
+                const el = document.getElementById('countBadge_' + c.id);
+                if (el) el.textContent = items.filter(it => String(it.category || '').trim() === c.id).length;
+            });
+        }
+
+        function switchPortfolioTab(tabName) {
+            currentPortfolioTab = tabName;
+            renderPortfolioTabs();
+            if (tabName === 'personal') {
+                document.getElementById('tabPanel_personal').classList.remove('hidden');
+                document.getElementById('tabPanel_items').classList.add('hidden');
+            } else {
+                document.getElementById('tabPanel_personal').classList.add('hidden');
+                document.getElementById('tabPanel_items').classList.remove('hidden');
+                renderPortfolioTable();
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== TEACHER SEARCH & STUDENT DATA ====================
+        function getAvailableClassesForTeacher() {
+            const set = new Set();
+            const allowed = getTeacherAllowedClassesList();
+            if (!allowed.includes('ALL')) allowed.forEach(c => set.add(c));
+            teacherStudentsList.forEach(st => { if (st.grade) set.add(String(st.grade).trim().toUpperCase()); });
+            return Array.from(set).sort();
+        }
+
+        function populateTeacherClassDropdowns() {
+            const classes = getAvailableClassesForTeacher();
+            const filterSelect = document.getElementById('teacherFilterClassSelect');
+            const exportSelect = document.getElementById('teacherExportClassSelect');
+            const optHtml = `<option value="ALL">គ្រប់ថ្នាក់ (${classes.length})</option>` + classes.map(cls => `<option value="${escapeHtml(cls)}">ថ្នាក់ ${escapeHtml(cls)}</option>`).join('');
+            if (filterSelect) filterSelect.innerHTML = optHtml;
+            if (exportSelect) exportSelect.innerHTML = optHtml;
+        }
+
+        function renderTeacherStudentDropdown(list) {
+            const select = document.getElementById('teacherStudentSelect');
+            if (!select) return;
+            if (!list || list.length === 0) {
+                select.innerHTML = `<option value="">-- មិនមានសិស្សក្នុងថ្នាក់នេះទេ --</option>`;
+                return;
+            }
+            select.innerHTML = list.map(st => {
+                const selected = (activeProfileUser && String(activeProfileUser.studentId) === String(st.studentId)) ? 'selected' : '';
+                return `<option value="${escapeHtml(st.studentId)}" ${selected}>${escapeHtml(st.studentId)} | ${escapeHtml(st.nameKh)} (${escapeHtml(st.grade)})</option>`;
+            }).join('');
+        }
+
+        function filterTeacherStudents() {
+            const selectedClass = (document.getElementById('teacherFilterClassSelect')?.value || 'ALL').toUpperCase();
+            const query = (document.getElementById('teacherSearchStudentIdInput')?.value || '').trim().toLowerCase();
+            const filtered = teacherStudentsList.filter(st => {
+                const matchClass = selectedClass === 'ALL' || String(st.grade || '').trim().toUpperCase() === selectedClass;
+                const matchQuery = !query || String(st.studentId || '').toLowerCase().includes(query) || String(st.nameKh || '').toLowerCase().includes(query);
+                return matchClass && matchQuery;
+            });
+            renderTeacherStudentDropdown(filtered);
+            if (filtered.length > 0 && (!activeProfileUser || !filtered.some(s => String(s.studentId) === String(activeProfileUser.studentId)))) {
+                handleTeacherTargetChange(filtered[0].studentId);
+            }
+        }
+
+        function searchAndSelectByStudentId() {
+            const selectedClass = (document.getElementById('teacherFilterClassSelect')?.value || 'ALL').toUpperCase();
+            const query = (document.getElementById('teacherSearchStudentIdInput').value || '').trim().toLowerCase();
+            if (!query) { filterTeacherStudents(); return; }
+            const pool = teacherStudentsList.filter(st => selectedClass === 'ALL' || String(st.grade || '').trim().toUpperCase() === selectedClass);
+            const found = pool.find(st => String(st.studentId).trim().toLowerCase() === query)
+                       || pool.find(st => String(st.studentId).toLowerCase().includes(query) || String(st.nameKh).toLowerCase().includes(query));
+            if (found) {
+                renderTeacherStudentDropdown(pool);
+                document.getElementById('teacherStudentSelect').value = found.studentId;
+                handleTeacherTargetChange(found.studentId);
+            } else {
+                showToast(`រកមិនឃើញសិស្ស "${query}" ទេ!`, 'warning');
+            }
+        }
+
+        async function handleTeacherTargetChange(selectedStudentId) {
+            const foundStudent = teacherStudentsList.find(s => String(s.studentId) === String(selectedStudentId));
+            if (!foundStudent) return;
+            activeProfileUser = { ...foundStudent, items: foundStudent.items || [] };
+            populateDashboardData();
+            renderPortfolioTable();
+            await syncWithGoogleCloud(false);
+        }
+
+        function populateDashboardData() {
+            if (!activeProfileUser || !loggedInAccount) return;
+            const defaultAvatar = 'https://placehold.co/160x160/FFFFFF/1B4D3E?text=' + encodeURIComponent((activeProfileUser.nameKh || 'S').charAt(0));
+            const navDefaultAvatar = 'https://placehold.co/80x80/1B4D3E/FFFFFF?text=' + encodeURIComponent((loggedInAccount.nameKh || 'U').charAt(0));
+            document.getElementById('bannerPhoto').src = activeProfileUser.photo || defaultAvatar;
+            document.getElementById('navAvatar').src = loggedInAccount.photo || navDefaultAvatar;
+            document.getElementById('navStudentName').textContent = loggedInAccount.nameKh;
+            document.getElementById('bannerNameKh').textContent = activeProfileUser.nameKh;
+            document.getElementById('bannerGradeBadge').textContent = activeProfileUser.grade || '7A';
+            document.getElementById('bannerStudentId').textContent = activeProfileUser.studentId || '';
+            document.getElementById('bannerSchoolName').textContent = activeProfileUser.school || '';
+            document.getElementById('bannerTotalBooks').textContent = `${(activeProfileUser.items || []).length} ក្បាល`;
+            document.getElementById('sidebarClassBadge').textContent = activeProfileUser.grade || '7A';
+            document.getElementById('tableTargetSheetName').textContent = activeProfileUser.grade || '7A';
+
+            document.getElementById('infoNameKh').value = activeProfileUser.nameKh || '';
+            document.getElementById('infoStudentId').value = activeProfileUser.studentId || '';
+            document.getElementById('infoGrade').value = activeProfileUser.grade || '';
+            document.getElementById('infoGender').value = activeProfileUser.gender || 'ប្រុស';
+            document.getElementById('infoSchool').value = activeProfileUser.school || '';
+            document.getElementById('infoPhone').value = activeProfileUser.phone || '';
+            document.getElementById('infoDob').value = activeProfileUser.dob || '';
+            document.getElementById('infoPasscode').value = activeProfileUser.passcode || '';
+            updateTabCounts();
+        }
+
+        function renderPortfolioTable() {
+            const tbody = document.getElementById('portfolioTableBody');
+            const emptyState = document.getElementById('tableEmptyState');
+            const query = (document.getElementById('tableSearchInput').value || '').toLowerCase();
+            const isStaff = isStaffAccount();
+
+            const filtered = (activeProfileUser.items || []).filter(item => {
+                const matchCat = (currentPortfolioTab === 'all') || (item.category === currentPortfolioTab);
+                const matchSearch = !query || (item.title || '').toLowerCase().includes(query) || (item.author || '').toLowerCase().includes(query) || (item.summary || '').toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            tbody.innerHTML = '';
+            if (filtered.length === 0) { emptyState.classList.remove('hidden'); return; }
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const hasScore = item.score !== '' && item.score !== null && item.score !== undefined;
+                const tr = document.createElement('tr');
+                tr.className = 'group hover:bg-slate-50 transition';
+                tr.innerHTML = `
+                    <td class="py-3 px-2.5 text-center whitespace-nowrap">${escapeHtml(item.readDate || '-')}</td>
+                    <td class="py-3 px-2.5 font-semibold whitespace-nowrap">${escapeHtml(activeProfileUser.nameKh)}</td>
+                    <td class="py-3 px-2.5 text-center font-mono">${escapeHtml(activeProfileUser.studentId)}</td>
+                    <td class="py-3 px-2.5 text-center font-bold text-[#1B4D3E]">${escapeHtml(activeProfileUser.grade)}</td>
+                    <td class="py-3 px-2.5 font-bold text-slate-900">${escapeHtml(item.title)}</td>
+                    <td class="py-3 px-2.5 whitespace-nowrap">${escapeHtml(item.author)}</td>
+                    <td class="py-3 px-2.5 whitespace-nowrap">${escapeHtml(item.publisher || 'គ្មាន')}</td>
+                    <td class="py-3 px-2.5 text-center">${escapeHtml(item.publishYear || '-')}</td>
+                    <td class="py-3 px-2.5 whitespace-nowrap">
+                        <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-[#1B4D3E] border border-emerald-200 font-semibold">${escapeHtml(getCategoryNameById(item.category))}</span>
+                    </td>
+                    <td class="py-3 px-2.5 text-center">${escapeHtml(item.nationality || 'ខ្មែរ')}</td>
+                    <td class="py-3 px-2.5 max-w-[240px] leading-relaxed text-slate-600">${escapeHtml(item.summary)}</td>
+                    <td class="py-3 px-2.5 text-center bg-amber-50/60 font-bold text-amber-800">
+                        ${hasScore ? `<span class="px-2.5 py-1 rounded-full bg-amber-500 text-white">${escapeHtml(item.score)}</span>` : '<span class="text-slate-400">រង់ចាំ</span>'}
+                    </td>
+                    <td class="py-3 px-2.5 bg-amber-50/60 text-slate-700 max-w-[180px]">${escapeHtml(item.feedback || '---')}</td>
+                    <td class="py-3 px-2.5 text-center whitespace-nowrap sticky right-0 bg-white group-hover:bg-slate-50 shadow-[-4px_0_8px_rgba(0,0,0,0.05)]">
+                        <div class="inline-flex items-center gap-1">
+                            <button onclick="openItemModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg ${isStaff ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'} text-xs font-semibold inline-flex items-center gap-1">
+                                <i data-lucide="${isStaff ? 'check-square' : 'pencil'}" class="w-3.5 h-3.5"></i>
+                                <span>${isStaff ? 'វាយតម្លៃ / កែ' : 'កែ'}</span>
+                            </button>
+                            <button onclick="confirmDeleteItem('${item.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 transition">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            lucide.createIcons();
+        }
+
+        function openItemModal(itemId = null) {
+            const isStaff = isStaffAccount();
+            document.getElementById('itemForm').reset();
+            document.getElementById('editItemId').value = '';
+
+            const catSelect = document.getElementById('bookCategory');
+            catSelect.innerHTML = getReadingCategories().map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+
+            const scoreInput = document.getElementById('bookScore');
+            const feedbackInput = document.getElementById('bookFeedback');
+            const lockBadge = document.getElementById('evalLockBadge');
+
+            scoreInput.disabled = !isStaff;
+            feedbackInput.disabled = !isStaff;
+            if (!isStaff) {
+                scoreInput.classList.add('bg-slate-100', 'cursor-not-allowed');
+                feedbackInput.classList.add('bg-slate-100', 'cursor-not-allowed');
+                lockBadge.classList.remove('hidden');
+            } else {
+                scoreInput.classList.remove('bg-slate-100', 'cursor-not-allowed');
+                feedbackInput.classList.remove('bg-slate-100', 'cursor-not-allowed');
+                lockBadge.classList.add('hidden');
+            }
+
+            if (itemId) {
+                const item = (activeProfileUser.items || []).find(i => i.id === itemId);
+                if (item) {
+                    document.getElementById('editItemId').value = item.id;
+                    document.getElementById('bookReadDate').value = item.readDate || '';
+                    catSelect.value = item.category || 'educational';
+                    document.getElementById('bookNationality').value = item.nationality || 'ខ្មែរ';
+                    document.getElementById('bookTitle').value = item.title || '';
+                    document.getElementById('bookAuthor').value = item.author || '';
+                    document.getElementById('bookPublisher').value = item.publisher || '';
+                    document.getElementById('bookPublishYear').value = item.publishYear || '';
+                    document.getElementById('bookSummary').value = item.summary || '';
+                    scoreInput.value = item.score || '';
+                    feedbackInput.value = item.feedback || '';
+                }
+            } else {
+                document.getElementById('bookReadDate').value = new Date().toISOString().split('T')[0];
+                catSelect.value = (currentPortfolioTab === 'all' || currentPortfolioTab === 'personal') ? 'educational' : currentPortfolioTab;
+            }
+            document.getElementById('itemModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); }
+
+        async function handleSaveItem(e) {
+            e.preventDefault();
+            const isStaff = isStaffAccount();
+            const editId = document.getElementById('editItemId').value;
+            const existingItem = editId ? (activeProfileUser.items || []).find(i => i.id === editId) : null;
+
+            const itemObj = {
+                id: editId || ('BOOK-' + Date.now().toString().slice(-6)),
+                readDate: document.getElementById('bookReadDate').value,
+                studentName: activeProfileUser.nameKh,
+                studentId: activeProfileUser.studentId,
+                grade: activeProfileUser.grade,
+                title: document.getElementById('bookTitle').value.trim(),
+                author: document.getElementById('bookAuthor').value.trim(),
+                publisher: document.getElementById('bookPublisher').value.trim() || 'គ្មាន',
+                publishYear: document.getElementById('bookPublishYear').value.trim(),
+                category: document.getElementById('bookCategory').value,
+                nationality: document.getElementById('bookNationality').value.trim() || 'ខ្មែរ',
+                summary: document.getElementById('bookSummary').value.trim(),
+                score: isStaff ? document.getElementById('bookScore').value.trim() : (existingItem ? existingItem.score : ''),
+                feedback: isStaff ? document.getElementById('bookFeedback').value.trim() : (existingItem ? existingItem.feedback : '')
+            };
+
+            if (!activeProfileUser.items) activeProfileUser.items = [];
+            if (editId) {
+                const idx = activeProfileUser.items.findIndex(i => i.id === editId);
+                if (idx !== -1) activeProfileUser.items[idx] = itemObj;
+            } else {
+                activeProfileUser.items.unshift(itemObj);
+            }
+
+            upsertLocalUser(activeProfileUser);
+            populateDashboardData();
+            renderPortfolioTable();
+            closeItemModal();
+
+            try {
+                const data = await postToGAS({
+                    action: 'saveReadingItem',
+                    actorRole: getUserRole(),
+                    actorAssignedClasses: loggedInAccount.assignedClasses || loggedInAccount.grade,
+                    targetSheetGrade: activeProfileUser.grade,
+                    studentId: activeProfileUser.studentId,
+                    studentName: activeProfileUser.nameKh,
+                    item: itemObj
+                });
+                if (data.status === 'success') showToast(`បានរក្សាទុកក្នុងថ្នាក់ ${activeProfileUser.grade} ជោគជ័យ!`, 'success');
+                else showToast(data.message || 'មានបញ្ហាក្នុងការរក្សាទុក!', 'error');
+            } catch (err) {
+                showToast('បញ្ជូនមិនបានសម្រេច', 'error');
+            }
+        }
+
+        function confirmDeleteItem(itemId) {
+            document.getElementById('confirmModalText').textContent = 'តើអ្នកពិតជាចង់លុបកំណត់ត្រាសៀវភៅនេះមែនទេ?';
+            document.getElementById('confirmModal').classList.remove('hidden');
+            document.getElementById('confirmYesBtn').onclick = async function () {
+                activeProfileUser.items = (activeProfileUser.items || []).filter(i => i.id !== itemId);
+                upsertLocalUser(activeProfileUser);
+                populateDashboardData();
+                renderPortfolioTable();
+                closeConfirmModal();
+                try {
+                    await postToGAS({ action: 'deleteReadingItem', actorRole: getUserRole(), targetSheetGrade: activeProfileUser.grade, itemId });
+                } catch (e) {}
+                showToast('បានលុបកំណត់ត្រាសៀវភៅរួចរាល់!', 'info');
+            };
+        }
+        function closeConfirmModal() { document.getElementById('confirmModal').classList.add('hidden'); }
+
+        async function savePersonalInfo(e) {
+            e.preventDefault();
+            activeProfileUser.nameKh = document.getElementById('infoNameKh').value.trim();
+            activeProfileUser.grade = document.getElementById('infoGrade').value.trim().toUpperCase();
+            activeProfileUser.gender = document.getElementById('infoGender').value;
+            activeProfileUser.school = document.getElementById('infoSchool').value.trim();
+            activeProfileUser.phone = document.getElementById('infoPhone').value.trim();
+            activeProfileUser.dob = document.getElementById('infoDob').value;
+            activeProfileUser.passcode = document.getElementById('infoPasscode').value.trim();
+            upsertLocalUser(activeProfileUser);
+            populateDashboardData();
+            try {
+                const data = await postToGAS({ action: 'updateProfile', actorRole: getUserRole(), student: activeProfileUser });
+                if (data.status === 'success') showToast('បានរក្សាទុកព័ត៌មានលម្អិតជោគជ័យ!', 'success');
+                else showToast(data.message || 'មានបញ្ហា!', 'error');
+            } catch (err) {
+                showToast('រក្សាទុកជោគជ័យ!', 'warning');
+            }
+        }
+
+        function processImageFile(file, callback) {
+            if (!file || !file.type.startsWith('image/')) return showToast('សូមជ្រើសរើសឯកសាររូបភាព (JPG/PNG)!', 'error');
             const reader = new FileReader();
             reader.onload = function (e) {
                 const img = new Image();
@@ -854,590 +1814,54 @@
         function handleProfilePhotoUpload(event) {
             const file = event.target.files[0];
             if (!file || !activeProfileUser) return;
-            showToast('កំពុងផ្ទុករូបភាពសិស្ស...', 'info');
             processImageFile(file, async function (compressedBase64) {
                 activeProfileUser.photo = compressedBase64;
                 document.getElementById('bannerPhoto').src = compressedBase64;
-                if (!isTeacherAccount()) {
-                    loggedInAccount.photo = compressedBase64;
-                    document.getElementById('navAvatar').src = compressedBase64;
-                }
+                if (!isStaffAccount()) { loggedInAccount.photo = compressedBase64; document.getElementById('navAvatar').src = compressedBase64; }
                 upsertLocalUser(activeProfileUser);
                 try {
                     const data = await postToGAS({ action: 'updatePhoto', student: { studentId: activeProfileUser.studentId, photo: compressedBase64 } });
-                    if (data.status === 'success') {
-                        if (data.photoUrl) {
-                            activeProfileUser.photo = data.photoUrl;
-                            if (!isTeacherAccount()) loggedInAccount.photo = data.photoUrl;
-                            upsertLocalUser(activeProfileUser);
-                        }
-                        showToast('បានរក្សាទុករូបភាពបានជោគជ័យ!', 'success');
-                    }
-                } catch (err) {
-                    showToast('បញ្ជូនរូបភាពមិនបានសម្រេច', 'error');
-                }
+                    if (data.status === 'success' && data.photoUrl) { activeProfileUser.photo = data.photoUrl; upsertLocalUser(activeProfileUser); }
+                    showToast('បានរក្សាទុករូបភាពបានជោគជ័យ!', 'success');
+                } catch (err) { showToast('បញ្ជូនរូបភាពមិនបានសម្រេច', 'error'); }
             });
         }
 
         function handleAccountPhotoUpload(event) {
             const file = event.target.files[0];
             if (!file || !loggedInAccount) return;
-            showToast('កំពុងផ្ទុករូបភាពគណនីរបស់អ្នក...', 'info');
             processImageFile(file, async function (compressedBase64) {
                 loggedInAccount.photo = compressedBase64;
                 document.getElementById('navAvatar').src = compressedBase64;
-                if (!isTeacherAccount() && activeProfileUser) {
-                    activeProfileUser.photo = compressedBase64;
-                    document.getElementById('bannerPhoto').src = compressedBase64;
-                }
                 upsertLocalUser(loggedInAccount);
                 try {
                     const data = await postToGAS({ action: 'updatePhoto', student: { studentId: loggedInAccount.studentId, photo: compressedBase64 } });
-                    if (data.status === 'success') {
-                        if (data.photoUrl) { loggedInAccount.photo = data.photoUrl; upsertLocalUser(loggedInAccount); }
-                        showToast('បានប្តូររូបភាពគណនីជោគជ័យ!', 'success');
-                    }
-                } catch (err) {
-                    showToast('បញ្ជូនរូបភាពមិនបានសម្រេច!', 'error');
-                }
+                    if (data.status === 'success' && data.photoUrl) { loggedInAccount.photo = data.photoUrl; upsertLocalUser(loggedInAccount); }
+                    showToast('បានប្តូររូបភាពគណនីជោគជ័យ!', 'success');
+                } catch (err) { showToast('បញ្ជូនរូបភាពមិនបានសម្រេច!', 'error'); }
             });
         }
 
-        function selectLoginRole(role) {
-            document.getElementById('loginRoleInput').value = role;
-            const btnStudent = document.getElementById('roleTabStudent');
-            const btnTeacher = document.getElementById('roleTabTeacher');
-            const labelName = document.getElementById('labelAccountName');
-
-            if (role === 'teacher') {
-                btnTeacher.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-indigo-600 text-white shadow flex items-center justify-center gap-1.5 transition';
-                btnStudent.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition';
-                labelName.textContent = 'ឈ្មោះគ្រូវាយតម្លៃ ឬ អត្តលេខ *';
-            } else {
-                btnStudent.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold bg-[#1B4D3E] text-white shadow flex items-center justify-center gap-1.5 transition';
-                btnTeacher.className = 'py-2.5 px-3 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition';
-                labelName.textContent = 'ឈ្មោះសិស្ស ឬ អត្តលេខ *';
-            }
-        }
-
-        async function handleAuthSubmit(e) {
-            e.preventDefault();
-            const role = document.getElementById('loginRoleInput').value;
-            const nameInput = document.getElementById('authStudentName').value.trim();
-            const schoolInput = document.getElementById('authSchoolName').value.trim();
-            const passInput = document.getElementById('authPasscode').value.trim();
-
-            showToast('កំពុងស្វែងរក...', 'info');
-
-            try {
-                const data = await postToGAS({
-                    action: 'auth',
-                    role: role,
-                    student: { nameKh: nameInput, school: schoolInput, passcode: passInput }
-                });
-
-                if (data.status === 'success') {
-                    const serverRole = data.student.role || role;
-                    const userObj = { ...data.student, role: serverRole, items: data.items || [] };
-                    loggedInAccount = userObj;
-                    upsertLocalUser(userObj);
-
-                    if (serverRole === 'teacher') {
-                        const allFromServer = data.allStudents || [];
-                        teacherStudentsList = allFromServer.filter(st => isStudentInTeacherAssignedClasses(st.grade));
-                        teacherStudentsList.forEach(st => upsertLocalUser(st));
-                        activeProfileUser = teacherStudentsList.length > 0
-                            ? { ...teacherStudentsList[0], items: teacherStudentsList[0].items || [] }
-                            : userObj;
-                    } else {
-                        activeProfileUser = userObj;
-                    }
-
-                    loginSuccess();
-                    return;
-                } else {
-                    showToast(data.message || 'ឈ្មោះគណនី ឬលេខកូដសម្ងាត់មិនត្រឹមត្រូវ!', 'error');
-                }
-            } catch (err) {
-                const users = getUsers();
-                const localMatch = users.find(u => (u.nameKh === nameInput || u.studentId === nameInput) && u.passcode === passInput);
-                if (localMatch) {
-                    loggedInAccount = localMatch;
-                    if (localMatch.role === 'teacher') {
-                        teacherStudentsList = users.filter(u => u.role === 'student' && isStudentInTeacherAssignedClasses(u.grade));
-                        activeProfileUser = teacherStudentsList[0] || localMatch;
-                    } else {
-                        activeProfileUser = localMatch;
-                    }
-                    loginSuccess();
-                    showToast('ចូលប្រើតាមទិន្នន័យក្នុងម៉ាស៊ីន (Offline Mode)', 'warning');
-                } else {
-                    showToast('ការតភ្ជាប់មានបញ្ហា ឬព័ត៌មានគណនីមិនត្រឹមត្រូវ!', 'error');
-                }
-            }
-        }
-
-        function loginSuccess() {
-            localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify({ nameKh: loggedInAccount.nameKh, role: loggedInAccount.role }));
-            showDashboard();
-            showToast(`ស្វាគមន៍ ${loggedInAccount.nameKh} (${isTeacherAccount() ? 'គ្រូវាយតម្លៃ' : 'សិស្ស'})!`, 'success');
-        }
-
-        function logout() {
-            localStorage.removeItem(STORAGE_KEY_SESSION);
-            loggedInAccount = null; activeProfileUser = null; teacherStudentsList = [];
-            showAuthView();
-        }
-
-        function showAuthView() {
-            document.getElementById('authView').classList.remove('hidden');
-            document.getElementById('dashboardView').classList.add('hidden');
-            lucide.createIcons();
-        }
-
-        function showDashboard() {
-            document.getElementById('authView').classList.add('hidden');
-            document.getElementById('dashboardView').classList.remove('hidden');
-            applyRolePermissionsUI();
-            populateDashboardData();
-            switchMainSection('portfolio');
-            switchPortfolioTab('all');
-            lucide.createIcons();
-        }
-
-        function getAvailableClassesForTeacher() {
-            const set = new Set();
-            const allowed = getTeacherAllowedClassesList();
-            if (!allowed.includes('ALL')) {
-                allowed.forEach(c => set.add(c));
-            }
-            teacherStudentsList.forEach(st => {
-                if (st.grade) set.add(String(st.grade).trim().toUpperCase());
-            });
-            return Array.from(set).sort();
-        }
-
-        function populateTeacherClassDropdowns() {
-            const classes = getAvailableClassesForTeacher();
-            const filterSelect = document.getElementById('teacherFilterClassSelect');
-            const exportSelect = document.getElementById('teacherExportClassSelect');
-
-            const currentFilterVal = filterSelect ? filterSelect.value : 'ALL';
-            const optHtml = `<option value="ALL">គ្រប់ថ្នាក់ (${classes.length})</option>` +
-                classes.map(cls => `<option value="${escapeHtml(cls)}">ថ្នាក់ ${escapeHtml(cls)}</option>`).join('');
-
-            if (filterSelect) {
-                filterSelect.innerHTML = optHtml;
-                if (classes.includes(currentFilterVal) || currentFilterVal === 'ALL') {
-                    filterSelect.value = currentFilterVal;
-                }
-            }
-            if (exportSelect) {
-                exportSelect.innerHTML = optHtml;
-            }
-        }
-
-        function applyRolePermissionsUI() {
-            const isTeacher = isTeacherAccount();
-            document.getElementById('navRoleLabel').textContent = isTeacher ? 'គ្រូវាយតម្លៃ' : 'សិស្ស';
-
-            const teacherBar = document.getElementById('teacherControlBar');
-            const badge = document.getElementById('rolePermissionBadge');
-            const desc = document.getElementById('rolePermissionDesc');
-            const statAllClassBtn = document.getElementById('statExportAllClassBtn');
-
-            if (isTeacher) {
-                teacherBar.classList.remove('hidden');
-                if (statAllClassBtn) { statAllClassBtn.classList.remove('hidden'); statAllClassBtn.classList.add('flex'); }
-
-                const allowedClasses = getTeacherAllowedClassesList();
-                const assignedText = allowedClasses.includes('ALL') ? 'គ្រប់ថ្នាក់ (All)' : (allowedClasses.join(', ') || loggedInAccount.grade || '7A');
-                document.getElementById('teacherAssignedClassesBadge').textContent = `ថ្នាក់ទទួលបន្ទុក៖ ${assignedText}`;
-
-                populateTeacherClassDropdowns();
-                filterTeacherStudents();
-
-                badge.className = 'text-[#000000] text-xs sm:text-sm font-bold';
-                badge.textContent = `សិទ្ធិគ្រូវាយតម្លៃ (${assignedText})`;
-                desc.textContent = 'លោកគ្រូ/អ្នកគ្រូ អាចជ្រើសរើសថ្នាក់ ស្វែងរកសិស្សតាមឈ្មោះ ឬ StudentID និងកែប្រែព័ត៌មាន/ដាក់ពិន្ទុ ព្រមទាំងទាញយក Excel ។';
-            } else {
-                teacherBar.classList.add('hidden');
-                if (statAllClassBtn) { statAllClassBtn.classList.add('hidden'); statAllClassBtn.classList.remove('flex'); }
-                badge.className = 'text-[#000000] text-xs sm:text-sm font-bold';
-                badge.textContent = 'សិទ្ធិសិស្ស (កែប្រែបានលើកលែងពិន្ទុ និងមតិគ្រូ)';
-                desc.textContent = 'សិស្សអាចកែប្រែព័ត៌មានផ្ទាល់ខ្លួន កំណត់ត្រាសៀវភៅ និងទាញយកឯកសារ Excel របស់ខ្លួន លើកលែងតែប្រអប់ "ពិន្ទុ" និង "មតិកែលម្អ" ដែលកំណត់ដោយគ្រូ។';
-            }
-        }
-
-        function renderTeacherStudentDropdown(list) {
-            const select = document.getElementById('teacherStudentSelect');
-            if (!select) return;
-            if (!list || list.length === 0) {
-                select.innerHTML = `<option value="">-- មិនមានសិស្សក្នុងថ្នាក់នេះទេ (សូមចុច Sync) --</option>`;
-                return;
-            }
-            select.innerHTML = list.map(st => {
-                const selected = (activeProfileUser && String(activeProfileUser.studentId) === String(st.studentId)) ? 'selected' : '';
-                return `<option value="${escapeHtml(st.studentId)}" ${selected}>${escapeHtml(st.studentId)} | ${escapeHtml(st.nameKh)} (${escapeHtml(st.grade)})</option>`;
-            }).join('');
-        }
-
-        function filterTeacherStudents() {
-            const selectedClass = (document.getElementById('teacherFilterClassSelect')?.value || 'ALL').toUpperCase();
-            const query = (document.getElementById('teacherSearchStudentIdInput')?.value || '').trim().toLowerCase();
-
-            const filtered = teacherStudentsList.filter(st => {
-                const matchClass = selectedClass === 'ALL' || String(st.grade || '').trim().toUpperCase() === selectedClass;
-                const matchQuery = !query ||
-                    String(st.studentId || '').toLowerCase().includes(query) ||
-                    String(st.nameKh || '').toLowerCase().includes(query);
-                return matchClass && matchQuery;
-            });
-
-            renderTeacherStudentDropdown(filtered);
-            if (filtered.length > 0 && (!activeProfileUser || !filtered.some(s => String(s.studentId) === String(activeProfileUser.studentId)))) {
-                handleTeacherTargetChange(filtered[0].studentId);
-            }
-        }
-
-        function searchAndSelectByStudentId() {
-            const selectedClass = (document.getElementById('teacherFilterClassSelect')?.value || 'ALL').toUpperCase();
-            const query = (document.getElementById('teacherSearchStudentIdInput').value || '').trim().toLowerCase();
-            if (!query) { filterTeacherStudents(); return; }
-
-            const pool = teacherStudentsList.filter(st => selectedClass === 'ALL' || String(st.grade || '').trim().toUpperCase() === selectedClass);
-            const found = pool.find(st => String(st.studentId).trim().toLowerCase() === query)
-                       || pool.find(st => String(st.studentId).toLowerCase().includes(query) || String(st.nameKh).toLowerCase().includes(query));
-
-            if (found) {
-                renderTeacherStudentDropdown(pool);
-                document.getElementById('teacherStudentSelect').value = found.studentId;
-                handleTeacherTargetChange(found.studentId);
-            } else {
-                showToast(`រកមិនឃើញសិស្ស "${query}" ក្នុងថ្នាក់ដែលបានជ្រើសរើសទេ!`, 'warning');
-            }
-        }
-
-        async function handleTeacherTargetChange(selectedStudentId) {
-            const foundStudent = teacherStudentsList.find(s => String(s.studentId) === String(selectedStudentId));
-            if (!foundStudent) return;
-            if (!isStudentInTeacherAssignedClasses(foundStudent.grade)) {
-                showToast('លោកគ្រូមិនមានសិទ្ធិវាយតម្លៃសិស្សក្រៅថ្នាក់ទទួលបន្ទុកទេ!', 'error');
-                return;
-            }
-            activeProfileUser = { ...foundStudent, items: foundStudent.items || [] };
-            populateDashboardData();
-            renderPortfolioTable();
-            await syncWithGoogleCloud(false);
-            showToast(`កំពុងពិនិត្យសិស្ស៖ ${activeProfileUser.nameKh} (ID: ${activeProfileUser.studentId})`, 'info');
-        }
-
-        function populateDashboardData() {
-            if (!activeProfileUser || !loggedInAccount) return;
-
-            const defaultAvatar = 'https://placehold.co/160x160/FFFFFF/1B4D3E?text=' + encodeURIComponent((activeProfileUser.nameKh || 'S').charAt(0));
-            const navDefaultAvatar = 'https://placehold.co/80x80/1B4D3E/FFFFFF?text=' + encodeURIComponent((loggedInAccount.nameKh || 'U').charAt(0));
-
-            document.getElementById('bannerPhoto').src = activeProfileUser.photo || defaultAvatar;
-            document.getElementById('navAvatar').src = loggedInAccount.photo || navDefaultAvatar;
-
-            document.getElementById('navStudentName').textContent = loggedInAccount.nameKh;
-            document.getElementById('bannerNameKh').textContent = activeProfileUser.nameKh;
-            document.getElementById('bannerGradeBadge').textContent = activeProfileUser.grade || '7A';
-            document.getElementById('bannerStudentId').textContent = activeProfileUser.studentId || '';
-            document.getElementById('bannerSchoolName').textContent = activeProfileUser.school || '';
-            document.getElementById('bannerTotalBooks').textContent = `${(activeProfileUser.items || []).length} ក្បាល`;
-
-            document.getElementById('sidebarClassBadge').textContent = activeProfileUser.grade || '7A';
-            document.getElementById('tableTargetSheetName').textContent = activeProfileUser.grade || '7A';
-
-            document.getElementById('infoNameKh').value = activeProfileUser.nameKh || '';
-            document.getElementById('infoStudentId').value = activeProfileUser.studentId || '';
-            document.getElementById('infoGrade').value = activeProfileUser.grade || '';
-            document.getElementById('infoGender').value = activeProfileUser.gender || 'ប្រុស';
-            document.getElementById('infoSchool').value = activeProfileUser.school || '';
-            document.getElementById('infoPhone').value = activeProfileUser.phone || '';
-            document.getElementById('infoDob').value = activeProfileUser.dob || '';
-            document.getElementById('infoPasscode').value = activeProfileUser.passcode || '';
-
-            updateTabCounts();
-        }
-
-        function updateTabCounts() {
-            const items = (activeProfileUser && activeProfileUser.items) ? activeProfileUser.items : [];
-            const counts = { educational: 0, literature: 0, history: 0, others: 0 };
-            items.forEach(it => {
-                const cat = (it.category || 'others').trim().toLowerCase();
-                if (counts[cat] !== undefined) counts[cat]++; else counts.others++;
-            });
-            document.getElementById('countBadge_all').textContent = items.length;
-            document.getElementById('countBadge_educational').textContent = counts.educational;
-            document.getElementById('countBadge_literature').textContent = counts.literature;
-            document.getElementById('countBadge_history').textContent = counts.history;
-            document.getElementById('countBadge_others').textContent = counts.others;
-        }
-
-        function switchPortfolioTab(tabName) {
-            currentPortfolioTab = tabName;
-            ['all', 'educational', 'literature', 'history', 'others', 'personal'].forEach(t => {
-                const btn = document.getElementById('tabBtn_' + t);
-                if (!btn) return;
-                if (t === tabName) {
-                    btn.classList.add('tab-pill-active');
-                    btn.classList.remove('text-slate-600', 'hover:bg-slate-100');
-                } else {
-                    btn.classList.remove('tab-pill-active');
-                    btn.classList.add('text-slate-600', 'hover:bg-slate-100');
-                }
-            });
-
-            if (tabName === 'personal') {
-                document.getElementById('tabPanel_personal').classList.remove('hidden');
-                document.getElementById('tabPanel_items').classList.add('hidden');
-            } else {
-                document.getElementById('tabPanel_personal').classList.add('hidden');
-                document.getElementById('tabPanel_items').classList.remove('hidden');
-                renderPortfolioTable();
-            }
-            lucide.createIcons();
-        }
-
-        function renderPortfolioTable() {
-            const tbody = document.getElementById('portfolioTableBody');
-            const emptyState = document.getElementById('tableEmptyState');
-            const query = (document.getElementById('tableSearchInput').value || '').toLowerCase();
-            const isTeacher = isTeacherAccount();
-
-            const filtered = (activeProfileUser.items || []).filter(item => {
-                const cat = (item.category || 'others').trim().toLowerCase();
-                const matchCat = (currentPortfolioTab === 'all') || (cat === currentPortfolioTab);
-                const matchSearch = !query ||
-                    (item.title || '').toLowerCase().includes(query) ||
-                    (item.author || '').toLowerCase().includes(query) ||
-                    (item.summary || '').toLowerCase().includes(query);
-                return matchCat && matchSearch;
-            });
-
-            tbody.innerHTML = '';
-            if (filtered.length === 0) { emptyState.classList.remove('hidden'); return; }
-            emptyState.classList.add('hidden');
-
-            const catLabels = { educational: 'អប់រំបណ្ដុះគំនិត', literature: 'អក្សរសិល្ប៍', history: 'ប្រវត្តិសាស្ត្រ', others: 'ផ្សេងៗ' };
-
-            filtered.forEach(item => {
-                const catKey = (item.category || 'others').trim().toLowerCase();
-                const hasScore = item.score !== '' && item.score !== null && item.score !== undefined;
-
-                const tr = document.createElement('tr');
-                tr.className = 'group hover:bg-slate-50 transition';
-                tr.innerHTML = `
-                    <td class="py-3 px-2.5 text-center whitespace-nowrap">${escapeHtml(item.readDate || '-')}</td>
-                    <td class="py-3 px-2.5 font-semibold whitespace-nowrap">${escapeHtml(activeProfileUser.nameKh)}</td>
-                    <td class="py-3 px-2.5 text-center font-mono">${escapeHtml(activeProfileUser.studentId)}</td>
-                    <td class="py-3 px-2.5 text-center font-bold text-[#1B4D3E]">${escapeHtml(activeProfileUser.grade)}</td>
-                    <td class="py-3 px-2.5 font-bold text-slate-900">${escapeHtml(item.title)}</td>
-                    <td class="py-3 px-2.5 whitespace-nowrap">${escapeHtml(item.author)}</td>
-                    <td class="py-3 px-2.5 whitespace-nowrap">${escapeHtml(item.publisher || 'គ្មាន')}</td>
-                    <td class="py-3 px-2.5 text-center">${escapeHtml(item.publishYear || '-')}</td>
-                    <td class="py-3 px-2.5 whitespace-nowrap">
-                        <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-[#1B4D3E] border border-emerald-200 font-semibold">
-                            ${catLabels[catKey] || item.category}
-                        </span>
-                    </td>
-                    <td class="py-3 px-2.5 text-center">${escapeHtml(item.nationality || 'ខ្មែរ')}</td>
-                    <td class="py-3 px-2.5 max-w-[240px] leading-relaxed text-slate-600">${escapeHtml(item.summary)}</td>
-                    <td class="py-3 px-2.5 text-center bg-amber-50/60 font-bold text-amber-800">
-                        ${hasScore ? `<span class="px-2.5 py-1 rounded-full bg-amber-500 text-white">${escapeHtml(item.score)}</span>` : '<span class="text-slate-400">រង់ចាំ</span>'}
-                    </td>
-                    <td class="py-3 px-2.5 bg-amber-50/60 text-slate-700 max-w-[180px]">${escapeHtml(item.feedback || '---')}</td>
-                    <td class="py-3 px-2.5 text-center whitespace-nowrap sticky right-0 bg-white group-hover:bg-slate-50 shadow-[-4px_0_8px_rgba(0,0,0,0.05)]">
-                        <div class="inline-flex items-center gap-1">
-                            <button onclick="openItemModal('${item.id}')" class="px-2.5 py-1.5 rounded-lg ${isTeacher ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100'} text-xs font-semibold inline-flex items-center gap-1">
-                                <i data-lucide="${isTeacher ? 'check-square' : 'pencil'}" class="w-3.5 h-3.5"></i>
-                                <span>${isTeacher ? 'វាយតម្លៃ / កែ' : 'កែ'}</span>
-                            </button>
-                            <button onclick="confirmDeleteItem('${item.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 transition">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-            lucide.createIcons();
-        }
-
-        function openItemModal(itemId = null) {
-            const isTeacher = isTeacherAccount();
-            document.getElementById('itemForm').reset();
-            document.getElementById('editItemId').value = '';
-
-            const scoreInput = document.getElementById('bookScore');
-            const feedbackInput = document.getElementById('bookFeedback');
-            const lockBadge = document.getElementById('evalLockBadge');
-
-            scoreInput.disabled = !isTeacher;
-            feedbackInput.disabled = !isTeacher;
-            if (!isTeacher) {
-                scoreInput.classList.add('bg-slate-100', 'cursor-not-allowed');
-                feedbackInput.classList.add('bg-slate-100', 'cursor-not-allowed');
-                lockBadge.classList.remove('hidden');
-            } else {
-                scoreInput.classList.remove('bg-slate-100', 'cursor-not-allowed');
-                feedbackInput.classList.remove('bg-slate-100', 'cursor-not-allowed');
-                lockBadge.classList.add('hidden');
-            }
-
-            if (itemId) {
-                const item = (activeProfileUser.items || []).find(i => i.id === itemId);
-                if (item) {
-                    document.getElementById('editItemId').value = item.id;
-                    document.getElementById('bookReadDate').value = item.readDate || '';
-                    document.getElementById('bookCategory').value = item.category || 'educational';
-                    document.getElementById('bookNationality').value = item.nationality || 'ខ្មែរ';
-                    document.getElementById('bookTitle').value = item.title || '';
-                    document.getElementById('bookAuthor').value = item.author || '';
-                    document.getElementById('bookPublisher').value = item.publisher || '';
-                    document.getElementById('bookPublishYear').value = item.publishYear || '';
-                    document.getElementById('bookSummary').value = item.summary || '';
-                    scoreInput.value = item.score || '';
-                    feedbackInput.value = item.feedback || '';
-                }
-            } else {
-                document.getElementById('bookReadDate').value = new Date().toISOString().split('T')[0];
-                document.getElementById('bookCategory').value = (currentPortfolioTab === 'all') ? 'educational' : currentPortfolioTab;
-            }
-
-            document.getElementById('itemModal').classList.remove('hidden');
-            lucide.createIcons();
-        }
-
-        function closeItemModal() { document.getElementById('itemModal').classList.add('hidden'); }
-
-        async function handleSaveItem(e) {
-            e.preventDefault();
-            const isTeacher = isTeacherAccount();
-            if (isTeacher && !isStudentInTeacherAssignedClasses(activeProfileUser.grade)) {
-                showToast('លោកគ្រូមិនមានសិទ្ធិវាយតម្លៃសិស្សក្រៅថ្នាក់ដែលបានកំណត់ទេ!', 'error');
-                return;
-            }
-
-            const editId = document.getElementById('editItemId').value;
-            const existingItem = editId ? (activeProfileUser.items || []).find(i => i.id === editId) : null;
-
-            const itemObj = {
-                id: editId || ('BOOK-' + Date.now().toString().slice(-6)),
-                readDate: document.getElementById('bookReadDate').value,
-                studentName: activeProfileUser.nameKh,
-                studentId: activeProfileUser.studentId,
-                grade: activeProfileUser.grade,
-                title: document.getElementById('bookTitle').value.trim(),
-                author: document.getElementById('bookAuthor').value.trim(),
-                publisher: document.getElementById('bookPublisher').value.trim() || 'គ្មាន',
-                publishYear: document.getElementById('bookPublishYear').value.trim(),
-                category: document.getElementById('bookCategory').value,
-                nationality: document.getElementById('bookNationality').value.trim() || 'ខ្មែរ',
-                summary: document.getElementById('bookSummary').value.trim(),
-                score: isTeacher ? document.getElementById('bookScore').value.trim() : (existingItem ? existingItem.score : ''),
-                feedback: isTeacher ? document.getElementById('bookFeedback').value.trim() : (existingItem ? existingItem.feedback : '')
-            };
-
-            if (!activeProfileUser.items) activeProfileUser.items = [];
-            if (editId) {
-                const idx = activeProfileUser.items.findIndex(i => i.id === editId);
-                if (idx !== -1) activeProfileUser.items[idx] = itemObj;
-            } else {
-                activeProfileUser.items.unshift(itemObj);
-            }
-
-            upsertLocalUser(activeProfileUser);
-            populateDashboardData();
-            renderPortfolioTable();
-            closeItemModal();
-
-            showToast(`កំពុងរក្សាទុកក្នុងថ្នាក់ ${activeProfileUser.grade}...`, 'info');
-            try {
-                const data = await postToGAS({
-                    action: 'saveReadingItem',
-                    actorRole: getUserRole(),
-                    actorAssignedClasses: loggedInAccount.assignedClasses || loggedInAccount.grade,
-                    targetSheetGrade: activeProfileUser.grade,
-                    studentId: activeProfileUser.studentId,
-                    studentName: activeProfileUser.nameKh,
-                    item: itemObj
-                });
-                if (data.status === 'success') showToast(`បានរក្សាទុកក្នុងថ្នាក់ ${activeProfileUser.grade} ជោគជ័យ!`, 'success');
-                else showToast(data.message || 'មានបញ្ហាក្នុងការរក្សាទុក!', 'error');
-            } catch (err) {
-                showToast('បញ្ជូនមិនបានសម្រេច', 'error');
-            }
-        }
-
-        async function savePersonalInfo(e) {
-            e.preventDefault();
-            if (isTeacherAccount() && !isStudentInTeacherAssignedClasses(activeProfileUser.grade)) {
-                showToast('លោកគ្រូមិនមានសិទ្ធិកែប្រែសិស្សក្រៅថ្នាក់ទទួលបន្ទុកទេ!', 'error');
-                return;
-            }
-
-            activeProfileUser.nameKh = document.getElementById('infoNameKh').value.trim();
-            activeProfileUser.grade = document.getElementById('infoGrade').value.trim().toUpperCase();
-            activeProfileUser.gender = document.getElementById('infoGender').value;
-            activeProfileUser.school = document.getElementById('infoSchool').value.trim();
-            activeProfileUser.phone = document.getElementById('infoPhone').value.trim();
-            activeProfileUser.dob = document.getElementById('infoDob').value;
-            activeProfileUser.passcode = document.getElementById('infoPasscode').value.trim();
-
-            upsertLocalUser(activeProfileUser);
-            populateDashboardData();
-
-            try {
-                const data = await postToGAS({ action: 'updateProfile', actorRole: getUserRole(), student: activeProfileUser });
-                if (data.status === 'success') showToast('បានរក្សាទុកព័ត៌មានលម្អិតជោគជ័យ!', 'success');
-                else showToast(data.message || 'មានបញ្ហា!', 'error');
-            } catch (err) {
-                showToast('រក្សាទុកជោគជ័យ!', 'warning');
-            }
-        }
-
-        function confirmDeleteItem(itemId) {
-            document.getElementById('confirmModal').classList.remove('hidden');
-            document.getElementById('confirmYesBtn').onclick = async function () {
-                activeProfileUser.items = (activeProfileUser.items || []).filter(i => i.id !== itemId);
-                upsertLocalUser(activeProfileUser);
-                populateDashboardData();
-                renderPortfolioTable();
-                closeConfirmModal();
-                try {
-                    await postToGAS({ action: 'deleteReadingItem', actorRole: getUserRole(), targetSheetGrade: activeProfileUser.grade, itemId: itemId });
-                } catch (e) {}
-                showToast('បានលុបកំណត់ត្រាសៀវភៅរួចរាល់!', 'info');
-            };
-        }
-
-        function closeConfirmModal() { document.getElementById('confirmModal').classList.add('hidden'); }
-
+        // ==================== STATISTICS & EXCEL ====================
         function renderStatisticsDashboard() {
             const items = (activeProfileUser && activeProfileUser.items) ? activeProfileUser.items : [];
             const evaluated = items.filter(i => i.score !== '' && i.score !== null && !isNaN(Number(i.score)));
             const avg = evaluated.length ? (evaluated.reduce((sum, i) => sum + Number(i.score), 0) / evaluated.length).toFixed(1) : '0.0';
-
             document.getElementById('statTotalBooks').textContent = items.length;
             document.getElementById('statEvaluatedCount').textContent = evaluated.length;
             document.getElementById('statAvgScore').textContent = avg;
             document.getElementById('statPendingCount').textContent = items.length - evaluated.length;
 
-            const counts = { educational: 0, literature: 0, history: 0, others: 0 };
-            items.forEach(i => { const c = (i.category || 'others').toLowerCase(); if (counts[c] !== undefined) counts[c]++; else counts.others++; });
+            const cats = getReadingCategories();
+            const labels = cats.map(c => c.name);
+            const dataVals = cats.map(c => items.filter(i => i.category === c.id).length);
+            const colors = ['#1B4D3E', '#E11D48', '#D97706', '#2563EB', '#7C3AED', '#0D9488', '#EA580C'];
 
             const ctx = document.getElementById('categoryDoughnutChart').getContext('2d');
             if (categoryChartInstance) categoryChartInstance.destroy();
             categoryChartInstance = new Chart(ctx, {
                 type: 'doughnut',
-                data: {
-                    labels: ['អប់រំបណ្ដុះគំនិត', 'អក្សរសិល្ប៍', 'ប្រវត្តិសាស្ត្រ', 'ផ្សេងៗ'],
-                    datasets: [{ data: [counts.educational, counts.literature, counts.history, counts.others], backgroundColor: ['#1B4D3E', '#E11D48', '#D97706', '#2563EB'] }]
-                },
+                data: { labels, datasets: [{ data: dataVals, backgroundColor: colors.slice(0, cats.length) }] },
                 options: { responsive: true, maintainAspectRatio: false }
             });
         }
@@ -1451,49 +1875,33 @@
                 [],
                 ['ល.រ', 'កាលបរិច្ឆេទអាន', 'ឈ្មោះសិស្ស', 'អត្តលេខ', 'ថ្នាក់', 'ចំណងជើងសៀវភៅ', 'អ្នកនិពន្ធ', 'អ្នកបោះពុម្ព', 'ឆ្នាំបោះពុម្ព', 'ប្រភេទសៀវភៅ', 'សញ្ជាតិ', 'សង្ខេបខ្លឹមសារ', 'ពិន្ទុ', 'មតិកែលម្អរបស់គ្រូ']
             ];
-            if (items.length === 0) {
-                rows.push(['', '', activeProfileUser.nameKh, activeProfileUser.studentId, activeProfileUser.grade, 'មិនទាន់មានកំណត់ត្រាអំណាន', '', '', '', '', '', '', '', '']);
-            } else {
-                items.forEach((it, idx) => {
-                    const catKey = (it.category || 'others').trim().toLowerCase();
-                    rows.push([idx + 1, it.readDate || '', activeProfileUser.nameKh, activeProfileUser.studentId, activeProfileUser.grade, it.title || '', it.author || '', it.publisher || 'គ្មាន', it.publishYear || '', CATEGORY_LABELS_KM[catKey] || it.category || '', it.nationality || 'ខ្មែរ', it.summary || '', it.score !== '' && it.score !== null ? Number(it.score) : '', it.feedback || '']);
-                });
-            }
-            const ws = XLSX.utils.aoa_to_sheet(rows);
+            if (items.length === 0) rows.push(['', '', activeProfileUser.nameKh, activeProfileUser.studentId, activeProfileUser.grade, 'មិនទាន់មានកំណត់ត្រាអំណាន', '', '', '', '', '', '', '', '']);
+            else items.forEach((it, idx) => rows.push([idx + 1, it.readDate || '', activeProfileUser.nameKh, activeProfileUser.studentId, activeProfileUser.grade, it.title || '', it.author || '', it.publisher || 'គ្មាន', it.publishYear || '', getCategoryNameById(it.category), it.nationality || 'ខ្មែរ', it.summary || '', it.score !== '' && it.score !== null ? Number(it.score) : '', it.feedback || '']));
             const wb = XLSX.utils.book_new();
-            XLSX.utils.book_append_sheet(wb, ws, String(activeProfileUser.grade || 'Student').replace(/[\\/?*[\]:]/g, '_').slice(0, 31));
+            XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), String(activeProfileUser.grade || 'Student').replace(/[\\/?*[\]:]/g, '_').slice(0, 31));
             XLSX.writeFile(wb, `Reading_Student_${activeProfileUser.grade}_${activeProfileUser.studentId}.xlsx`);
-            showToast(`បានទាញយកឯកសារ Excel របស់សិស្ស ${activeProfileUser.nameKh} ជោគជ័យ!`, 'success');
+            showToast(`បានទាញយកឯកសារ Excel ជោគជ័យ!`, 'success');
         }
 
         async function exportClassExcelForTeacher() {
-            if (!isTeacherAccount() || typeof XLSX === 'undefined') return;
+            if (!isStaffAccount() || typeof XLSX === 'undefined') return;
             const selectedClassFilter = document.getElementById('teacherExportClassSelect')?.value || 'ALL';
-            showToast('កំពុងស្វែងរក...', 'info');
-
             let studentsToExport = [...teacherStudentsList];
             try {
                 const allowedClasses = getTeacherAllowedClassesList();
                 const targetClasses = selectedClassFilter === 'ALL' ? allowedClasses : [selectedClassFilter];
-                const data = await postToGAS({ action: 'exportClassReadingData', actorRole: 'teacher', actorAssignedClasses: allowedClasses, targetClasses: targetClasses });
+                const data = await postToGAS({ action: 'exportClassReadingData', actorRole: getUserRole(), actorAssignedClasses: allowedClasses, targetClasses });
                 if (data && data.status === 'success' && Array.isArray(data.students)) studentsToExport = data.students;
             } catch (e) {}
 
-            if (selectedClassFilter !== 'ALL') {
-                studentsToExport = studentsToExport.filter(st => String(st.grade || '').trim().toUpperCase() === selectedClassFilter.toUpperCase());
-            }
-            if (studentsToExport.length === 0) { showToast('មិនមានទិន្នន័យសិស្សក្នុងថ្នាក់នេះទេ!', 'warning'); return; }
+            if (selectedClassFilter !== 'ALL') studentsToExport = studentsToExport.filter(st => String(st.grade || '').trim().toUpperCase() === selectedClassFilter.toUpperCase());
+            if (studentsToExport.length === 0) return showToast('មិនមានទិន្នន័យសិស្សក្នុងថ្នាក់នេះទេ!', 'warning');
 
             const groupedByGrade = {};
-            studentsToExport.forEach(st => {
-                const g = String(st.grade || 'Unknown').trim().toUpperCase();
-                if (!groupedByGrade[g]) groupedByGrade[g] = [];
-                groupedByGrade[g].push(st);
-            });
+            studentsToExport.forEach(st => { const g = String(st.grade || 'Unknown').trim().toUpperCase(); if (!groupedByGrade[g]) groupedByGrade[g] = []; groupedByGrade[g].push(st); });
 
             const wb = XLSX.utils.book_new();
-            const gradeKeys = Object.keys(groupedByGrade).sort();
-            gradeKeys.forEach(gradeKey => {
+            Object.keys(groupedByGrade).sort().forEach(gradeKey => {
                 const classStudents = groupedByGrade[gradeKey];
                 const sheetRows = [
                     [`តារាងបូកសរុបកំណត់ត្រាអំណានសិស្សទាំងអស់ - ថ្នាក់ ${gradeKey}`],
@@ -1506,22 +1914,16 @@
                     const stItems = Array.isArray(st.items) ? st.items : [];
                     const scored = stItems.filter(it => it.score !== '' && it.score !== null && !isNaN(Number(it.score)));
                     const avg = scored.length > 0 ? Number((scored.reduce((s, it) => s + Number(it.score), 0) / scored.length).toFixed(2)) : '';
-                    if (stItems.length === 0) {
-                        sheetRows.push([rowCounter++, st.studentId, st.nameKh, st.gender, gradeKey, 0, '', '-', 'មិនទាន់មានកំណត់ត្រាអំណាន', '', '', '', '', '', '', '', '']);
-                    } else {
-                        stItems.forEach((it, idx) => {
-                            const catKey = (it.category || 'others').trim().toLowerCase();
-                            sheetRows.push([rowCounter++, st.studentId, st.nameKh, st.gender, gradeKey, idx === 0 ? stItems.length : '', idx === 0 ? avg : '', it.readDate || '', it.title || '', it.author || '', it.publisher || 'គ្មាន', it.publishYear || '', CATEGORY_LABELS_KM[catKey] || it.category || '', it.nationality || 'ខ្មែរ', it.summary || '', it.score !== '' && it.score !== null ? Number(it.score) : '', it.feedback || '']);
-                        });
-                    }
+                    if (stItems.length === 0) sheetRows.push([rowCounter++, st.studentId, st.nameKh, st.gender, gradeKey, 0, '', '-', 'មិនទាន់មានកំណត់ត្រាអំណាន', '', '', '', '', '', '', '', '']);
+                    else stItems.forEach((it, idx) => sheetRows.push([rowCounter++, st.studentId, st.nameKh, st.gender, gradeKey, idx === 0 ? stItems.length : '', idx === 0 ? avg : '', it.readDate || '', it.title || '', it.author || '', it.publisher || 'គ្មាន', it.publishYear || '', getCategoryNameById(it.category), it.nationality || 'ខ្មែរ', it.summary || '', it.score !== '' && it.score !== null ? Number(it.score) : '', it.feedback || '']));
                 });
                 XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(sheetRows), `ថ្នាក់_${gradeKey}`.slice(0, 31));
             });
-
             XLSX.writeFile(wb, `Reading_Class_${selectedClassFilter}.xlsx`);
             showToast(`បានទាញយកឯកសារ Excel ជោគជ័យ!`, 'success');
         }
 
+        // ==================== SYNC & NAVIGATION ====================
         async function syncWithGoogleCloud(manual = false) {
             if (!activeProfileUser) return;
             const icon = document.getElementById('syncIcon');
@@ -1535,19 +1937,28 @@
                     studentId: activeProfileUser.studentId,
                     studentName: activeProfileUser.nameKh
                 });
-
                 if (data.status === 'success') {
                     if (Array.isArray(data.items)) activeProfileUser.items = data.items;
-                    if (isTeacherAccount() && Array.isArray(data.allStudents)) {
+                    if (Array.isArray(data.categories) && data.categories.length > 0) {
+                        allCategories = data.categories;
+                        localStorage.setItem(STORAGE_KEY_CATS, JSON.stringify(allCategories));
+                    }
+                    if (Array.isArray(data.libraryItems)) {
+                        libraryItems = data.libraryItems;
+                        localStorage.setItem(STORAGE_KEY_LIB, JSON.stringify(libraryItems));
+                    }
+                    if (isStaffAccount() && Array.isArray(data.allStudents)) {
                         teacherStudentsList = data.allStudents.filter(st => isStudentInTeacherAssignedClasses(st.grade));
                         teacherStudentsList.forEach(st => upsertLocalUser(st));
                         populateTeacherClassDropdowns();
                         filterTeacherStudents();
-
                         const updatedTarget = teacherStudentsList.find(s => String(s.studentId) === String(activeProfileUser.studentId));
                         if (updatedTarget) activeProfileUser = updatedTarget;
                     }
                     upsertLocalUser(activeProfileUser);
+                    renderLibraryCategoryPills();
+                    renderLibraryGrid();
+                    renderPortfolioTabs();
                     populateDashboardData();
                     renderPortfolioTable();
                     if (manual) showToast(`ធ្វើបច្ចុប្បន្នភាពទិន្នន័យជោគជ័យ!`, 'success');
@@ -1567,32 +1978,40 @@
         }
 
         function switchMainSection(section) {
+            document.getElementById('sectionLibrary').classList.toggle('hidden', section !== 'library');
             document.getElementById('sectionPortfolio').classList.toggle('hidden', section !== 'portfolio');
             document.getElementById('sectionStatistics').classList.toggle('hidden', section !== 'statistics');
+
+            const btns = { library: 'sideBtnLibrary', portfolio: 'sideBtnPortfolio', statistics: 'sideBtnStatistics' };
+            Object.keys(btns).forEach(k => {
+                const el = document.getElementById(btns[k]);
+                if (!el) return;
+                if (k === section) el.classList.add('side-btn-active');
+                else el.classList.remove('side-btn-active');
+            });
+
             if (section === 'statistics') renderStatisticsDashboard();
+            if (section === 'library') renderLibraryGrid();
+            lucide.createIcons();
         }
 
         function toggleSidebar() {
             document.getElementById('sidebar').classList.toggle('-translate-x-full');
             document.getElementById('sidebarBackdrop').classList.toggle('hidden');
         }
-
         function togglePasswordVisibility(inputId) {
             const input = document.getElementById(inputId);
             input.type = input.type === 'password' ? 'text' : 'password';
         }
-
         function changeAcademicYear(year) {
             if (!activeProfileUser) return;
             activeProfileUser.academicYear = year;
             upsertLocalUser(activeProfileUser);
         }
-
         function escapeHtml(str) {
             if (str === null || str === undefined) return '';
             return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
-
         function showToast(message, type = 'info') {
             const container = document.getElementById('toastContainer');
             const colors = { success: 'bg-emerald-700 text-white border-emerald-500', error: 'bg-rose-600 text-white border-rose-400', warning: 'bg-amber-600 text-white border-amber-400', info: 'bg-slate-800 text-white border-slate-600' };
